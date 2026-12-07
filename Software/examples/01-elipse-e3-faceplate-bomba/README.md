@@ -37,6 +37,10 @@ python -m pytest Software/examples/01-elipse-e3-faceplate-bomba/test_bomba_e3_ar
   2. Importe `Software\sync\generated\tags_e3.csv` no Organizer e cole `gerar_objetos_e3.vbs` / `XcBomba_scripts.vbs` na tela/XControl.
   3. Execute o Domínio (`E3Run`) e pressione `PrintScreen` para registrar o `E3Viewer` em operação.
 
+## Evidências da GUI (07/12/2026)
+
+O Studio foi aberto com `RunAsInvoker` na cópia `%TEMP%\E3DemoRun\ElipseE3Demo.dom`; o domínio e o Dashboard padrão do Demo rodaram no Viewer. As capturas e os limites observados estão em [`evidencias/README.md`](evidencias/README.md). **Não** mostram a faceplate da bomba: as tags não foram importadas e os scripts permanecem sem a lógica operacional descrita no objetivo.
+
 ![Elipse E3 Studio com Organizer aberto](evidencias/e3_studio_organizer_demo.png)
 *Figura 1 — Elipse E3 Studio (versão de demonstração) com o Domínio `ElipseE3Demo.dom` e o Organizer expandido (Bibliotecas, Telas, Drivers/OPC, Objetos de Dados, Banco de Dados e Alarmes).*
 
