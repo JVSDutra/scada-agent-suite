@@ -182,7 +182,7 @@ def test_xsy_gerado(canonical):
     assert names == sorted(names)
     bomba = next(v for v in variables if v.attrib["name"] == "Bomba01_CmdLigar")
     assert bomba.attrib["address"] == "%M0"
-    assert bomba.attrib["dataType"] == "BOOL"
+    assert bomba.attrib["dataType"] == "EBOOL"
     nivel = next(v for v in variables if v.attrib["name"] == "Tanque01_NivelPV")
     assert nivel.attrib["words"] == "2"
     assert nivel.attrib["modbusOffset"] == "100"

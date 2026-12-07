@@ -1,8 +1,8 @@
 (* Corpo de seção ST CE. Criar as variáveis na tabela do projeto:
-   Bomba01_CmdLigar BOOL %M0; Bomba01_CmdParar BOOL %M1;
-   Bomba01_PermissivoNivel BOOL %M2; Bomba01_RetornoMarcha BOOL %M3;
-   Bomba01_Ligada BOOL %M4 := FALSE; Bomba01_FalhaRetorno BOOL %M5 := FALSE;
-   Bomba01_CmdReset BOOL %M6; Bomba01_EstadoCodigo INT %MW0 := 0.
+   Bomba01_CmdLigar EBOOL %M0; Bomba01_CmdParar EBOOL %M1;
+   Bomba01_PermissivoNivel EBOOL %M2; Bomba01_RetornoMarcha EBOOL %M3;
+   Bomba01_Ligada EBOOL %M4 := FALSE; Bomba01_FalhaRetorno EBOOL %M5 := FALSE;
+   Bomba01_CmdReset EBOOL %M6; Bomba01_EstadoCodigo INT %MW0 := 0.
    Internas NÃO localizadas, NÃO retentivas:
    Bomba01_StartAnterior BOOL := TRUE; Bomba01_ResetAnterior BOOL := TRUE;
    Bomba01_BordaStart BOOL; Bomba01_BordaReset BOOL;

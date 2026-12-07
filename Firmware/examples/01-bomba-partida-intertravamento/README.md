@@ -69,3 +69,4 @@ verificados no CE; os testes em memória não os comprovam.
 
 ![Curva de estados da Bomba 01](evidencias/bomba_curva_estados.png)
 *Figura 1 — Ciclo completo validado: partida normal, parada prioritária (`%M1`), falha travada após 3 s sem retorno (`%M5`) e reset explícito (`%M6`) sem religamento automático.*
+- **Compilação real no EcoStruxure Control Expert V16.2 (`BMX P34 2020`, `02.70`):** [evidencias/ce_v162_build.json](evidencias/ce_v162_build.json) — `build_state: "built_ok"`, **`0 Error(s), 0 Warning(s)`** via `control-expert-mcp` (`PSBroker` COM, `%M0`..`%M6` declarados como `EBOOL`).

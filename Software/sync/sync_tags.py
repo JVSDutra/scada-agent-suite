@@ -159,9 +159,12 @@ def generate_xsy(tags: list[dict], project: str, sha: str) -> bytes:
         "version": "1.0", "project": project, "canonicalSha256": sha,
     })
     for t in sorted(tags, key=lambda x: str(x["name_ce"])):
+        addr = str(t["ce_address"]).upper()
+        iec_type = str(t["iec_type"]).upper()
+        ce_type = "EBOOL" if iec_type == "BOOL" and addr.startswith("%M") and not addr.startswith("%MW") else iec_type
         ET.SubElement(root, "Variable", {
             "name": str(t["name_ce"]),
-            "dataType": str(t["iec_type"]).upper(),
+            "dataType": ce_type,
             "address": str(t["ce_address"]),
             "group": str(t.get("group", "")),
             "direction": str(t.get("direction", "R")).upper(),
