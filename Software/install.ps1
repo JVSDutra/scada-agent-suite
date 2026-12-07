@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Instalador multi-cliente (Codex, Antigravity, Claude Code e Qwen Code) para draft-scada-agent-suite.
+    Instalador multi-cliente (Codex, Antigravity, Claude Code e Qwen Code) para scada-agent-suite.
 .DESCRIPTION
     Cria venv Python x64 (e opcionalmente x86 para E3DataAccess COM 32-bit), instala as 3 skills
     e faz merge idempotente (com backup previo) das configuracoes MCP nos clientes selecionados.
@@ -179,7 +179,7 @@ foreach ($client in $Clients) {
             $e3Py = $EffectiveE3Python.Replace("\", "/")
             $block = @"
 
-# BEGIN draft-scada-agent-suite
+# BEGIN scada-agent-suite
 [mcp_servers.e3_live]
 command = "$e3Py"
 args = ["$e3Script"]
@@ -194,12 +194,12 @@ args = ["--from", "control-expert-mcp==0.9.1", "control-expert-mcp"]
 
 [mcp_servers.control_expert.env]
 CE_MCP_ENABLE_ONLINE = "0"
-# END draft-scada-agent-suite
+# END scada-agent-suite
 "@
             if (Test-Path $tomlPath) {
                 Backup-IfExists -FilePath $tomlPath
                 $content = Get-Content -Path $tomlPath -Raw -Encoding UTF8
-                $cleaned = [regex]::Replace($content, "(?s)\r?\n?# BEGIN draft-scada-agent-suite.*?# END draft-scada-agent-suite\r?\n?", "")
+                $cleaned = [regex]::Replace($content, "(?s)\r?\n?# BEGIN scada-agent-suite.*?# END scada-agent-suite\r?\n?", "")
                 $newContent = if ($Uninstall) { $cleaned } else { $cleaned.TrimEnd() + "`r`n" + $block }
                 if ($PSCmdlet.ShouldProcess($tomlPath, "Atualizar bloco MCP no Codex config.toml")) {
                     Set-Content -Path $tomlPath -Value $newContent -Encoding UTF8

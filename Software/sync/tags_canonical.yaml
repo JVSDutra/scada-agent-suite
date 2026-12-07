@@ -1,5 +1,5 @@
 version: "1.0"
-project: "draft-scada-agent-suite"
+project: "scada-agent-suite"
 modbus_convention:
   mw_base_offset: 0
   coil_base_offset: 0

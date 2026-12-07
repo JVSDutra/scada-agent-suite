@@ -2,7 +2,7 @@
 ' XcBomba_scripts.vbs - Exportacao de Scripts (E3Studio)
 ' Exemplo 01 - Bomba 01: partida, intertravamento e falha
 ' Tags canonicas: Software/sync/tags_canonical.yaml (grupo bomba01)
-' Encoding: CP1252 (convenicao do .gitattributes do draft-scada-agent-suite)
+' Encoding: CP1252 (convenicao do .gitattributes do scada-agent-suite)
 ' =====================================================================
 Option Explicit
 

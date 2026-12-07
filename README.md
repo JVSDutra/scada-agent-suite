@@ -1,4 +1,4 @@
-# `draft-scada-agent-suite` — Automação Agêntica para Control Expert + Elipse E3
+# `scada-agent-suite` — Automação Agêntica para Control Expert + Elipse E3
 
 Suíte multiagente, skills (`SKILL.md`), servidores/configurações MCP e sincronizador de tags no padrão oficial da **MilpaTec** (`Hardware/`, `Firmware/`, `Software/`, `Docs/`) para operar **Schneider Electric EcoStruxure Control Expert** (CLPs Modicon) e **Elipse E3** (SCADA) com segurança OT.
 

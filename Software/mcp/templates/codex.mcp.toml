@@ -2,8 +2,8 @@
 # Para E3DataAccess COM ao vivo, troque .venv64 por .venv32 (Python 32-bit).
 
 [mcp_servers.e3_live]
-command = "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/.venv64/Scripts/python.exe"
-args = ["C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/Software/mcp/e3_live_mcp.py"]
+command = "C:/Users/joaov/Agentes/MilpaTec/repos/scada-agent-suite/.venv64/Scripts/python.exe"
+args = ["C:/Users/joaov/Agentes/MilpaTec/repos/scada-agent-suite/Software/mcp/e3_live_mcp.py"]
 
 [mcp_servers.e3_live.env]
 E3_MCP_PROFILE = "offline"

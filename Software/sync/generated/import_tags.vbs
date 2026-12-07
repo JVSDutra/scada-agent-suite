@@ -1,5 +1,5 @@
-' sync_tags.py gerado - canonicalSha256: 01584d552dcfa76577d6bbf35dc72b74964450a9119696be8111b34a3cb390b7
-' Projeto: draft-scada-agent-suite
+' sync_tags.py gerado - canonicalSha256: 5e4e0c303476ab481049e5646c1cc65fc878c8142f9e0f3fa76660dc3303a257
+' Projeto: scada-agent-suite
 ' NAO EDITAR MANUALMENTE - regenerar via sync_tags.py
 Option Explicit
 

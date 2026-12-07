@@ -1,4 +1,4 @@
-# Tutorial de Instalação e Uso (`draft-scada-agent-suite`)
+# Tutorial de Instalação e Uso (`scada-agent-suite`)
 
 Este guia cobre a instalação no **Windows 10/11**, a distinção entre o que roda **em qualquer máquina (CI/offline)** e o que exige **estação licenciada (Control Expert / Elipse E3)**, e como validar os 4 clientes (**Codex, Antigravity, Claude Code e Qwen Code**).
 
@@ -23,7 +23,7 @@ Este guia cobre a instalação no **Windows 10/11**, a distinção entre o que r
 O instalador faz **backup prévio** e **merge idempotente** (nunca sobrescreve suas configurações existentes):
 
 ```powershell
-cd C:\Users\joaov\Agentes\MilpaTec\repos\draft-scada-agent-suite
+cd C:\Users\joaov\Agentes\MilpaTec\repos\scada-agent-suite
 
 # 1. Visualizar o que será alterado sem gravar nada (dry-run)
 powershell -ExecutionPolicy Bypass -File .\Software\install.ps1 -WhatIf
@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File .\Software\install.ps1 -Uninstall
 ### O que o `install.ps1` configura em cada cliente
 | Cliente | Skills instaladas em | Configuração MCP (merge com backup) |
 | :--- | :--- | :--- |
-| **Codex** | `~/.codex/skills/` | `~/.codex/config.toml` (bloco `# BEGIN draft-scada-agent-suite`) |
+| **Codex** | `~/.codex/skills/` | `~/.codex/config.toml` (bloco `# BEGIN scada-agent-suite`) |
 | **Claude Code** | `~/.claude/skills/` | `.mcp.json` na raiz do repositório (+ `CLAUDE.md` com `@AGENTS.md`) |
 | **Qwen Code** | `~/.qwen/skills/` | `~/.qwen/settings.json` (`mcpServers` + `context.fileName` com `AGENTS.md`) |
 | **Antigravity** | `~/.gemini/antigravity/skills/` | `~/.gemini/config/mcp_config.json` *(confirme na versão local do IDE se o leitor MCP aponta para este caminho)* |

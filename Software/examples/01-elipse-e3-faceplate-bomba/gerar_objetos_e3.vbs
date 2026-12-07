@@ -3,7 +3,7 @@
 ' Exemplo 01 - Bomba 01: criacao de objetos via Screen.AddObject
 ' Regra: roda dentro do contexto do E3 (E3Studio/E3Viewer); executores
 '        externos nao devem ser usados para isso.
-' Encoding: CP1252 (convenção do .gitattributes do draft-scada-agent-suite)
+' Encoding: CP1252 (convenção do .gitattributes do scada-agent-suite)
 ' =====================================================================
 Option Explicit
 

@@ -1,4 +1,4 @@
-# Segurança OT por Camada (`draft-scada-agent-suite`)
+# Segurança OT por Camada (`scada-agent-suite`)
 
 > **Alerta fundamental:** o protocolo **Modbus TCP não possui autenticação nem criptografia**. Uma flag `read-only` em um servidor MCP é apenas uma trava no cliente — **não é fronteira de segurança** na rede industrial.
 

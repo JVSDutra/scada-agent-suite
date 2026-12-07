@@ -1,8 +1,8 @@
 {
-  "canonical_sha256": "01584d552dcfa76577d6bbf35dc72b74964450a9119696be8111b34a3cb390b7",
+  "canonical_sha256": "5e4e0c303476ab481049e5646c1cc65fc878c8142f9e0f3fa76660dc3303a257",
   "files": {
-    "import_tags.vbs": "8b044f0929a8ab7dc2e6fbe493b6e66a4cb090864e5144e8f44d7c1d4fc8abb5",
-    "tags.xsy": "b017e68a2955a6433d74da498c368cc8e09a34ee8776d188b753a1bee50451d7",
+    "import_tags.vbs": "68d127002a39894d417ea7bd1639c8d156ea66e7fd32785d1a6c1d3cdd886a2c",
+    "tags.xsy": "2cc65da6173f3b6e4724bb636b4da7fb5a58ecf7eee551522b6219557a3d89b9",
     "tags_e3.csv": "f214f10e95db992368f7401aacbbfd001b06d47283c54bec2b3ecf07b8ef2537"
   },
   "generated_by": "sync_tags.py"

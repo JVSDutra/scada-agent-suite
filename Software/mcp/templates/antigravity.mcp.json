@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "e3-live": {
-      "command": "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/.venv64/Scripts/python.exe",
+      "command": "C:/Users/joaov/Agentes/MilpaTec/repos/scada-agent-suite/.venv64/Scripts/python.exe",
       "args": [
-        "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/Software/mcp/e3_live_mcp.py"
+        "C:/Users/joaov/Agentes/MilpaTec/repos/scada-agent-suite/Software/mcp/e3_live_mcp.py"
       ],
       "env": {
         "E3_MCP_PROFILE": "offline",

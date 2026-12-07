@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ControlExpertSymbols version="1.0" project="draft-scada-agent-suite" canonicalSha256="01584d552dcfa76577d6bbf35dc72b74964450a9119696be8111b34a3cb390b7">
+<ControlExpertSymbols version="1.0" project="scada-agent-suite" canonicalSha256="5e4e0c303476ab481049e5646c1cc65fc878c8142f9e0f3fa76660dc3303a257">
   <Variable name="Bomba01_CmdLigar" dataType="BOOL" address="%M0" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="0" comment="Comando de partida da Bomba 01 (pulso/estado)" />
   <Variable name="Bomba01_CmdParar" dataType="BOOL" address="%M1" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="1" comment="Comando de parada prioritaria da Bomba 01" />
   <Variable name="Bomba01_CmdReset" dataType="BOOL" address="%M6" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="6" comment="Reset explicito de falha (sem religamento automatico)" />

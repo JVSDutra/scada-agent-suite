@@ -1,4 +1,4 @@
-# AGENTS.md — Regras de Operação (`draft-scada-agent-suite`)
+# AGENTS.md — Regras de Operação (`scada-agent-suite`)
 
 Este arquivo define as regras universais para qualquer agente (**Codex, Antigravity, Claude Code ou Qwen Code**) operando este repositório com **EcoStruxure Control Expert** e **Elipse E3**.
 

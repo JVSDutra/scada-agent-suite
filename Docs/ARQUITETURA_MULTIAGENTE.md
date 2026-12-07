@@ -1,4 +1,4 @@
-# Arquitetura Multiagente (`draft-scada-agent-suite`)
+# Arquitetura Multiagente (`scada-agent-suite`)
 
 Este repositório organiza a operação entre **3 papéis especializados** (definidos em `Software/agents/`) que colaboram sem conflito de escrita:
 
