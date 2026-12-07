@@ -36,3 +36,9 @@ python -m pytest Software/examples/01-elipse-e3-faceplate-bomba/test_bomba_e3_ar
   1. Abra `C:\Program Files\Elipse Software\Elipse E3\Bin\E3Studio.exe` manualmente e carregue uma cópia de `Demo\ElipseE3Demo.dom`.
   2. Importe `Software\sync\generated\tags_e3.csv` no Organizer e cole `gerar_objetos_e3.vbs` / `XcBomba_scripts.vbs` na tela/XControl.
   3. Execute o Domínio (`E3Run`) e pressione `PrintScreen` para registrar o `E3Viewer` em operação.
+
+![Elipse E3 Studio com Organizer aberto](evidencias/e3_studio_organizer_demo.png)
+*Figura 1 — Elipse E3 Studio (versão de demonstração) com o Domínio `ElipseE3Demo.dom` e o Organizer expandido (Bibliotecas, Telas, Drivers/OPC, Objetos de Dados, Banco de Dados e Alarmes).*
+
+![Elipse E3 Viewer rodando ao vivo](evidencias/e3_viewer_demo_rodando.png)
+*Figura 2 — Elipse E3 Viewer (`Elipse E3 Demo Application`) em execução ao vivo exibindo Dashboard, limites de alarmes e abas de operação/intertravamentos.*
