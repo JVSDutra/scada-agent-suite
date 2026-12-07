@@ -95,3 +95,6 @@ inválido e comparação do PID carregado com o modelo dinâmico.
 
 ![Projeto tanque_v162 no EcoStruxure Control Expert V16.2](evidencias/ce_v162_ide.png)
 *Figura 3 — Projeto `tanque_v162` (variáveis canônicas e lógica de alarme/limite compiladas com 0 erros) aberto no EcoStruxure Control Expert Classic V16.2 (Trial).*
+
+![Planilha tanque_pid_resposta.csv](evidencias/tanque_tabela_simulacao.png)
+*Figura 4 — Amostras da planilha `tanque_pid_resposta.csv` evidenciando convergência, saturação anti-windup, alarmes H/HH (`AlarmeWord` 2/3), modo Manual e retorno Automático (`7/7 pytest PASSED`).*

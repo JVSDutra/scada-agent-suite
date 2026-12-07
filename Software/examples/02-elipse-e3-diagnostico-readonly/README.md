@@ -38,3 +38,6 @@ python Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --
 
 ![Resumo de alarmes e histórico E3 read-only](evidencias/e3_diagnostico_resumo.png)
 *Figura 3 — Diagnóstico read-only dos alarmes e tags históricas carregados da fixture SQL.*
+
+![Resumo Suite PASSED e Planilha de Alarmes E3](evidencias/e3_diagnostico_tabela_passed.png)
+*Figura 2 — Resumo da suíte completa (`98 passed`), validação `E3DataAccess` COM local e planilha `e3_diagnostico_alarmes.csv`.*
