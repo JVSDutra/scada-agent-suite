@@ -1,56 +1,55 @@
-# Exemplo 02 — Diagnóstico Elipse E3 (somente leitura)
+# E3-02 — Diagnóstico: alarmes, histórico e leitura Modbus
 
-**Data:** 06/12/2026
-**Agente:** OpenCode (`opencode/flint-40b-free`, esforço `medium`) — subagente de implementação do orquestrador T3 (thread `f83ca2eb-8547-4d03-b028-305c1dba2031`).
-
-## Objetivo
-
-- Rodar diagnóstico de alarmes e histórico do **Elipse E3** a partir de fixture SQL textual.
-- Criar **SQLite efêmero em memória** a partir de `sample_e3_hist.sql`, ou consultar um arquivo existente com `--db` em modo SQLite `mode=ro`.
+Consulta alarmes/histórico de uma base SQLite demonstrativa e, opcionalmente,
+lê os estados da bomba no simulador CE. **Somente leitura.** O histórico de
+exemplo não foi coletado do domínio E3; a leitura Modbus é ao vivo.
 
 ## Arquivos
 
 | Arquivo | Papel |
-| :--- | :--- |
-| `sample_e3_hist.sql` | Fixture SQL textual (`.sql`); **zero arquivo `.db` binário** versionado no repositório. |
-| `run_diagnostico.py` | Diagnóstico da fixture/SQLite existente e leitura Modbus real do simulador local. |
+| --- | --- |
+| [sample_e3_hist.sql](sample_e3_hist.sql) | Base textual de exemplo, carregada em memória por padrão |
+| [run_diagnostico.py](run_diagnostico.py) | Consultas SQLite e leitura Modbus do simulador |
+| [test_modbus_readonly.py](test_modbus_readonly.py) | Verifica alvos, ausência de escrita/retry e fechamento em erro |
 
-## Como rodar
+## Como reproduzir
 
-```bash
-python Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py
-python Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --modbus --modbus-host 127.0.0.1 --modbus-port 502
-python Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --db CAMINHO_EXISTENTE.sqlite
+Da raiz do clone, usando o ambiente preparado no [início rápido](../../../README.md):
+
+```powershell
+# Fixture em memória, sem E3 ou CE
+.\.venv64\Scripts\python.exe Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py
+
+# Fixture e leitura ao vivo do simulador CE em RUN
+.\.venv64\Scripts\python.exe Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --modbus
+
+# Arquivo existente com o esquema da fixture, aberto somente para leitura
+.\.venv64\Scripts\python.exe Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --db CAMINHO_EXISTENTE.sqlite
+
+.\.venv64\Scripts\python.exe -m pytest -q Software/examples/02-elipse-e3-diagnostico-readonly
 ```
 
-## Regras
+`--db` não cria um arquivo ausente nem carrega a fixture sobre uma base existente.
+O arquivo deve conter as tabelas/colunas da fixture; não é um leitor universal
+de qualquer banco de histórico E3. As consultas são predefinidas.
 
-- Diagnóstico **somente leitura** (`PRAGMA query_only = ON` após carga do fixture).
-- Consultas de histórico via `e3_query_history` (consulta **predefinida**; nunca SQL arbitrário).
-- Modbus TCP não possui autenticação nem criptografia — não é fronteira de segurança; leitura apenas em **Simulador** (`127.0.0.1:502`).
-- `E3DataAccess` requer processo **32-bit** e conexão serializada (mesma thread).
+## Resultados de 07/12/2026
 
-## Validação em 07/12/2026
+![Diagnóstico com fixture e leitura real](evidencias/aplicacao-2026-12-07/diagnostico_readonly.png)
+*Dois alarmes e um registro histórico vêm da fixture; coils e EstadoCodigo são
+leituras ao vivo do simulador. A imagem registra a execução anterior à integração.*
 
-`--modbus` lê coils 0–6 e `%MW0` do simulador, device ID 1, sem escrita ou retry.
-Outros hosts/portas são recusados. `--db` não carrega a fixture sobre um arquivo
-existente, não cria bancos ausentes e usa `PRAGMA query_only=ON` além de `mode=ro`.
-Os sete testes novos verificam esses limites e o fechamento em caso de falha.
-O sinalizador `--e3-data-access` agora informa explicitamente que não está
-implementado neste CLI; para COM, usar o servidor `e3_live_mcp` em Python 32-bit.
-O histórico apresentado pela fixture é demonstrativo; os valores Modbus são
-leituras ao vivo, não registros históricos do domínio E3.
+[Saída textual](evidencias/aplicacao-2026-12-07/diagnostico_fixture_e_modbus.txt)
+e [demais evidências](evidencias/aplicacao-2026-12-07/). O modo Modbus lê coils
+0–6 e holding 0, unit ID 1, sem escrita e com retries=0. Alvos diferentes de
+127.0.0.1:502 são recusados. A base existente usa SQLite mode=ro e query_only=ON.
+O fechamento do banco também ocorre se a comunicação falhar.
 
-Saída real: [diagnóstico fixture + Modbus](evidencias/aplicacao-2026-12-07/diagnostico_fixture_e_modbus.txt).
+## Limites
 
+`--e3-data-access` informa que não é implementado neste CLI. Para COM E3DataAccess,
+use [e3_live_mcp.py](../../mcp/e3_live_mcp.py) com Python 32-bit. A conexão COM
+verificada anteriormente não comprova coleta deste histórico pelo E3.
+Nenhum alarme é reconhecido e nenhum comando é escrito pelo diagnóstico.
 
-## Evidências de Execução
-
-- **Saída verificada do `run_diagnostico.py`:** carregou `sample_e3_hist.sql` em SQLite efêmero (`PRAGMA query_only = ON`), listou 2 alarmes (`Tanque01_NivelPV` HH prioridade 1 e `Bomba01.FalhaRetorno` H qualidade `BAD`) e consultou o histórico de `Bomba01.Ligada`.
-- **Planilha exportada:** [evidencias/e3_diagnostico_alarmes.csv](evidencias/e3_diagnostico_alarmes.csv)
-
-![Resumo de alarmes e histórico E3 read-only](evidencias/e3_diagnostico_resumo.png)
-*Figura 3 — Diagnóstico read-only dos alarmes e tags históricas carregados da fixture SQL.*
-
-![Resumo Suite PASSED e Planilha de Alarmes E3](evidencias/e3_diagnostico_tabela_passed.png)
-*Figura 2 — Resumo da suíte completa (`98 passed`), validação `E3DataAccess` COM local e planilha `e3_diagnostico_alarmes.csv`.*
+[Voltar aos quatro exemplos](../../../README.md) · [Contribuições](../../../Docs/CONTRIBUICOES.md)

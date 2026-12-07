@@ -1,0 +1,13 @@
+{
+  "data": "07/12/2026",
+  "fonte": "observador Modbus independente, sem escrita",
+  "mudancas": 41,
+  "verificacoes": {
+    "marcha_real": true,
+    "partindo_real": true,
+    "falha_sem_retorno": true,
+    "reset_sem_religar": true,
+    "final_parado": true
+  },
+  "observacao": "Recusas HMI e qualidade 192 comprovadas nos PNGs; perda de comunicação não ensaiada."
+}

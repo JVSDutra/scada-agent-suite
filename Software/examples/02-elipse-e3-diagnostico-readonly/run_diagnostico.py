@@ -92,25 +92,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.error("E3DataAccess não implementado neste CLI; use e3_live_mcp em Python 32-bit")
 
     conn = abrir_banco(args.db)
-    alarmes = diagnosticar_alarmes(conn, args.limite)
-    historico = diagnosticar_historico_tag(conn, args.tag)
+    try:
+        alarmes = diagnosticar_alarmes(conn, args.limite)
+        historico = diagnosticar_historico_tag(conn, args.tag)
 
-    print("Diagnostico E3 (somente leitura)")
-    print(f"  banco: {args.db} (somente leitura)" if args.db else
-          "  banco: SQLite efemero (in memoria) a partir de sample_e3_hist.sql")
-    print(f"  total de alarmes: {len(alarmes)}")
-    for alarme in alarmes:
-        print(f"   - {alarme}")
-    print(f"  historico da tag {args.tag}: {len(historico)} registros")
-    for registro in historico[:10]:
-        print(f"   - {registro}")
+        print("Diagnostico E3 (somente leitura)")
+        print(f"  banco: {args.db} (somente leitura)" if args.db else
+              "  banco: SQLite efemero (in memoria) a partir de sample_e3_hist.sql")
+        print(f"  total de alarmes: {len(alarmes)}")
+        for alarme in alarmes:
+            print(f"   - {alarme}")
+        print(f"  historico da tag {args.tag}: {len(historico)} registros")
+        for registro in historico[:10]:
+            print(f"   - {registro}")
 
-    if args.modbus:
-        print("Modo Modbus habilitado (read-only)")
-        print(json.dumps(consultar_modbus_readonly(args.modbus_host, args.modbus_port),
-                         ensure_ascii=False, indent=2))
+        if args.modbus:
+            print("Modo Modbus habilitado (read-only)")
+            print(json.dumps(consultar_modbus_readonly(args.modbus_host, args.modbus_port),
+                             ensure_ascii=False, indent=2))
 
-    conn.close()
+    finally:
+        conn.close()
     return 0
 
 

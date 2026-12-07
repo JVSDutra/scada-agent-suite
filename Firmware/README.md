@@ -10,11 +10,7 @@ estão em [`Hardware/README.md`](../Hardware/README.md).
 - **ST:** lógica IEC 61131-3. `bomba_control.st` contém o corpo da seção ST e uma
   tabela de declarações em comentário. Criar essas variáveis no editor CE antes
   de inserir o corpo. Não é um `.XEF` nem um arquivo de importação de projeto.
-- **DDT:** estrutura de dados, sem lógica. `tanque_ddt.xdd` é um rascunho de
-  intercâmbio **a validar em bancada**; a validade XML não garante aceitação no
-  CE. Exportar um DDT da versão instalada para confirmar o schema, importar em
-  cópia offline e compilar. O DDT é não localizado; não sobrepor sua estrutura
-  aos REALs canônicos, pois alinhamento e padding dependem do CE/CPU.
+- **DDT:** estrutura sem lógica. `tanque_ddt.xdd` foi importado, compilado e reexportado no CE 16.2 em 07/12/2026. A estrutura não localizada não deve sobrepor os REALs canônicos; homologação física continua pendente.
 - **DFB:** bloco com interface e estado próprio por instância. `tanque_dfb.st`
   especifica interface, internas, corpo e exemplo de chamada. Criar o DFB no
   editor CE e inserir cada parte na área correspondente. O invólucro IEC
@@ -73,7 +69,7 @@ a bomba por teste; o alvo e porta são fixos, sem opção para planta.
 | Simulador CE real (`--ce-sim`, bomba) | Cliente PyModbus TCP → `127.0.0.1:502` → ST já compilado/carregado | Comportamento observado da bomba no runtime CE e seu mapeamento |
 
 O slave em memória não interpreta ST e não substitui compilação, importação XDD,
-teste de reinício ou validação de scan no CE. O tanque permanece comportamental
+teste de reinício ou validação de scan no CE. O pytest do tanque permanece comportamental
 mesmo numa execução global com `--ce-sim`; para evitar ambiguidade, usar o caminho
 do exemplo 01 nesse modo. Um slave TCP genérico não executa a lógica sozinho.
 O modo CE falha se o servidor estiver indisponível; nunca cai silenciosamente no
@@ -90,3 +86,5 @@ Referência da API do datastore utilizado:
 
 - [01 — Bomba: partida e intertravamento](examples/01-bomba-partida-intertravamento/README.md)
 - [02 — Tanque: PID e alarmes](examples/02-tanque-nivel-pid-alarme/README.md)
+
+O ensaio real do DFB usa `registrar_tanque_ce.py`, descrito em [CE-02](examples/02-tanque-nivel-pid-alarme/README.md).

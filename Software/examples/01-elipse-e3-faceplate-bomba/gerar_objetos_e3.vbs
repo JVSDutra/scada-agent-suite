@@ -8,6 +8,7 @@ valores = Array("BOMBA 01 | DEMONSTRACAO E3", "Teclas: L ligar | P parar | N per
 For i = 0 To UBound(nomes)
  Set obj = Screen.AddObject("DrawString", True, nomes(i))
  obj.X = 1000
+ If i >= 3 And i <= 6 Then obj.X = 11000
  obj.Y = 800 + i * 1700
  obj.Width = 29500
  obj.Height = 1200

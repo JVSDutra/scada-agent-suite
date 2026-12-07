@@ -13,5 +13,8 @@ Este diretório concentra toda a camada de automação agêntica e os exemplos d
 | `install.ps1` | Instalador idempotente para `.venv64`/`.venv32`, skills e merge MCP nos 4 clientes |
 
 ## Exemplos Elipse E3
-1. **[01-elipse-e3-faceplate-bomba](examples/01-elipse-e3-faceplate-bomba/README.md):** scripts VBScript (`CP1252`) com comando, retorno, qualidade ruim, rejeição pelo CLP e gerador `Screen.AddObject` para execução dentro do E3 (integrado ao `tags_e3.csv` gerado pelo `sync_tags.py`).
-2. **[02-elipse-e3-diagnostico-readonly](examples/02-elipse-e3-diagnostico-readonly/README.md):** diagnóstico read-only usando fixture SQL textual (`sample_e3_hist.sql` → SQLite efêmero em memória com `PRAGMA query_only = ON`) e modo opcional Modbus/E3DataAccess.
+
+- [E3-01 — Faceplate da bomba](examples/01-elipse-e3-faceplate-bomba/README.md): demonstração local e integração Modbus com o simulador CE, incluindo comandos, estados e reset. A integração deve usar Driver1 configurado exclusivamente no alvo local.
+- [E3-02 — Diagnóstico](examples/02-elipse-e3-diagnostico-readonly/README.md): histórico SQLite demonstrativo, banco existente somente leitura e Modbus ao vivo. O CLI não implementa E3DataAccess; o servidor MCP possui o caminho COM separado.
+
+[Voltar ao catálogo](../README.md)

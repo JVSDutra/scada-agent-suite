@@ -2,6 +2,16 @@
 
 ## Última passagem
 
+- **Agente/data:** Codex, gpt-6.1-sol medium, 07/12/2026.
+- **Feito:** integração da bomba E3↔CE no simulador com driver Modbus 4.0.18; tela Bomba01_Integrada, comandos síncronos e indicadores reais. Revisões somente leitura Qwen4-max e Gemini 4 Neon medium recebidas; organização dos READMEs e créditos consolidados conforme OpenHardware.
+- **Verificado:** 106 testes offline, sync sem drift, 41 mudanças lidas por observador independente; partida/marcha/parada/falha/reset e permissivo via E3. Vídeo integrado de 2 min decodificado sem erro.
+- **Estado final:** coils 0–6 = 0,1,0,0,0,0,0 e estado 0. Driver carregado na cópia temporária do Demo; backups em WORK/backup-antes-integracao. Projetos/DLL/vídeos fora do Git.
+- **Pendente:** perda/recuperação da comunicação, integração do tanque no E3, histórico real e hardware físico. Roteiro PID consolidado de 20 verificações ainda não reexecutado como conjunto; casos foram cobertos nos dois ensaios anteriores.
+- **Próximo passo:** usar os quatro títulos do README e INTEGRACAO_CE.md para reproduzir. A publicação e o envio ao Marcelo serão conferidos no fechamento.
+
+### Aplicação anterior
+
+
 - **Agente:** Codex (gpt-6.1-sol, medium). **Data:** 07/12/2026.
 - **Feito:** retomada dos quatro exemplos no CE 16.2/E3 6.9; bomba e DFB completo
   do tanque executados no simulador local; tela funcional aplicada à cópia do

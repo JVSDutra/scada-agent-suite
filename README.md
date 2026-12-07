@@ -1,60 +1,76 @@
-# `scada-agent-suite` — Automação Agêntica para Control Expert + Elipse E3
+# SCADA Agent Suite — Control Expert e Elipse E3
 
-[Aplicação verificada em 07/12/2026: resultados, prints, vídeos locais e limites](Docs/APLICACAO_2026-12-07.md).
+Quatro exemplos de automação industrial com código, testes e resultados para
+conferir. Inclui ferramentas MCP, skills e sincronização de tags para agentes
+no Windows. Os ensaios usam simulação, sem equipamentos físicos.
 
-Suíte multiagente, skills (`SKILL.md`), servidores/configurações MCP e sincronizador de tags no padrão oficial da **MilpaTec** (`Hardware/`, `Firmware/`, `Software/`, `Docs/`) para operar **Schneider Electric EcoStruxure Control Expert** (CLPs Modicon) e **Elipse E3** (SCADA) com segurança OT.
+## Exemplos e resultados
 
-> **Status (`draft-`):** repositório em revisão inicial. **Nunca** execute download automático para CLP físico de produção nem remova o prefixo `draft-` sem revisão registrada.
+Registros de **07/12/2026**, com Control Expert 16.2 e Elipse E3 6.9. Abra o
+**título do exemplo** para ver preparação, resultados e prints por função.
 
----
+| Resultado | Exemplo | O que foi verificado |
+| --- | --- | --- |
+| <img src="Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/32_em_marcha.png" alt="Tabela da bomba no Control Expert" width="180"> | [**CE-01 — Bomba: partida, intertravamento e falha de retorno**](Firmware/examples/01-bomba-partida-intertravamento/README.md) | ST no simulador CE: 5 testes e 15 fases, incluindo falha de 3 s e reset sem religamento. |
+| <img src="Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/curva_pid_ce_real.png" alt="Nível convergindo para o setpoint de 60%" width="180"> | [**CE-02 — Tanque: nível, PID e alarmes**](Firmware/examples/02-tanque-nivel-pid-alarme/README.md) | DFB no simulador CE e planta Python: convergência em 180 s, saturação, manual/auto e histerese. |
+| <img src="Software/examples/01-elipse-e3-faceplate-bomba/evidencias/integracao-2026-12-07/10_marcha_antes_perda_permissivo.png" alt="E3 lendo marcha do CLP simulado com qualidade 192" width="180"> | [**E3-01 — Faceplate da bomba: comandos e estados**](Software/examples/01-elipse-e3-faceplate-bomba/README.md) | E3↔simulador via Modbus TCP: partida, parada, permissivo, falha e reset, com leituras independentes. Inclui demonstração local sem CLP. |
+| <img src="Software/examples/02-elipse-e3-diagnostico-readonly/evidencias/aplicacao-2026-12-07/diagnostico_readonly.png" alt="Histórico de exemplo e leitura Modbus ao vivo" width="180"> | [**E3-02 — Diagnóstico: alarmes, histórico e leitura Modbus**](Software/examples/02-elipse-e3-diagnostico-readonly/README.md) | Histórico SQLite demonstrativo e leitura Modbus do simulador. Banco existente aberto somente para leitura. |
 
-## O que FAZ (v0.1.0)
-- **Operação ao vivo no Control Expert:** integra o `control-expert-mcp` (v0.9.1) via COM/UDE (`PSBroker`) para abrir/anexar ao aplicativo, editar seções ST/LD/FBD/SFC/IL, variáveis/DDTs/DFBs, compilar e testar no **Simulador PLC (`127.0.0.1:502`)** com `CE_MCP_ENABLE_ONLINE=0` por padrão.
-- **Operação ao vivo no Elipse E3:**
-  - **Runtime (`E3Server`):** servidor FastMCP [e3_live_mcp.py](Software/mcp/e3_live_mcp.py) com fila COM dedicada na mesma thread para `E3DataAccess` (32-bit, *read-only* por padrão; escrita atrás de `E3_MCP_ENABLE_WRITE=1`, `approval_token`, allowlist e checagem de tipo/faixa) + consultas SQL somente leitura predefinidas.
-  - **Engenharia (`E3Studio`):** backup datado antes de editar, abertura/anexo ao `E3Studio.exe`, inspeção e geração de scripts `.vbs` (`CP1252`), CSVs de propriedades/associações e scripts `Screen.AddObject` para execução dentro do E3.
-- **Sincronismo CLP ↔ SCADA (`Software/sync/sync_tags.py`):** fonte única de verdade (`tags_canonical.yaml`) com validação de colisões `%M`/`%MW` (considerando 2 words para `REAL`/`DINT`), geração de `tags.xsy`, `tags_e3.csv`, `import_tags.vbs` (`CP1252`) e detecção de drift (`--check`).
-- **Compatibilidade multi-cliente:** funciona em **Codex, Antigravity, Claude Code e Qwen Code** via [Software/install.ps1](Software/install.ps1) (merge idempotente com backup prévio).
-- **4 exemplos práticos:** 2 para Control Expert + 2 para Elipse E3.
+Os testes offline usam modelos Python e não compilam ST. Os ensaios CE executam
+código no simulador. A integração registrada é a da bomba; o PID tem ensaio
+próprio, com planta Python. O histórico E3 é uma fixture, não uma coleta real do
+Demo. Nenhum resultado homologa hardware ou produção.
 
-## O que NÃO FAZ
-- **Não** faz download automático para CLP físico em produção (exige aprovação humana + MOC).
-- **Não** edita arquivos binários proprietários (`.stu`, `.sta`, `.dom`, `.prj`, `.lib`) por engenharia reversa.
-- **Não** importa scripts via CSV no E3Studio (CSV do E3 transporta apenas propriedades/associações; scripts vão em `.vbs`).
-- **Não** executa `Screen.AddObject` fora do E3 (`cscript.exe` não possui `Screen`/`Application`).
-- **Não** inclui binários pesados, instaladores, licenças ou hardkeys.
+## Como começar
 
-## O que É PLANEJADO FAZER (Roadmap)
-- **v0.2.0:** fluxos UIA *gated* no E3Studio + tags simbólicas OFS/OPC UA no `sync_tags.py`.
-- **v0.3.0:** runner CI Windows (self-hosted licenciado) com lint ST + diff `.XEF`/`.XSY` + regressão no Simulador CE.
-- **v0.4.0:** diagnóstico ISA 18.2 completo (`E3Alarm`/EAM) + ponte opcional read-only para EPM (`EPMWebapi`).
+1. Para conferir resultados, escolha um exemplo na tabela acima.
+2. Para rodar os testes offline, use Python 3.12 x64 no Windows. Não é necessário
+   instalar Control Expert ou E3 para esta etapa:
 
-Veja detalhes completos em [Docs/O_QUE_FAZ_NAO_FAZ_ROADMAP.md](Docs/O_QUE_FAZ_NAO_FAZ_ROADMAP.md).
+   ```powershell
+   git clone https://github.com/JVSDutra/scada-agent-suite.git
+   cd scada-agent-suite
+   py -3.12 -m venv .venv64
+   .\.venv64\Scripts\python.exe -m pip install -r Firmware/requirements-test.txt -r Software/mcp/requirements.txt
+   .\.venv64\Scripts\python.exe -m pytest -q -p no:cacheprovider Firmware Software/mcp Software/sync Software/examples
+   .\.venv64\Scripts\python.exe Software/sync/sync_tags.py --check
+   ```
 
----
+3. Para aplicar nos softwares, siga o README do exemplo e o
+   [guia de instalação e uso](Docs/INSTALACAO_E_USO.md). Trabalhe em cópia.
+   A bomba usa `--ce-sim`; o tanque tem um roteiro CE próprio. A
+   [integração E3↔CE](Software/examples/01-elipse-e3-faceplate-bomba/INTEGRACAO_CE.md)
+   requer o driver Modbus da Elipse, mas dispensa CLP físico.
+4. Para configurar agentes e MCP, confira primeiro o instalador com
+   `powershell -File .\Software\install.ps1 -WhatIf`. A instalação nos clientes
+   é opcional para quem deseja apenas estudar e executar testes offline.
 
-## Instalação Rápida (Quickstart)
+## Documentação e arquivos
 
-```powershell
-# 1. Simular instalação nos 4 clientes (Codex, Antigravity, Claude Code e Qwen Code)
-.\Software\install.ps1 -WhatIf
+| Guia | Onde encontrar |
+| --- | --- |
+| [Hardware](Hardware/README.md) | Topologia e mapa Modbus `%M` / `%MW` |
+| [Firmware](Firmware/README.md) | ST, DDT/DFB e ensaios no Control Expert |
+| [Software](Software/README.md) | E3, MCP, agentes, skills e sync das 15 tags canônicas |
+| [Documentação](Docs/README.md) | Instalação, segurança, arquitetura e próximos marcos |
+| [Aplicação de 07/12/2026](Docs/APLICACAO_2026-12-07.md) | Testes, tentativas, evidências e limites da execução |
+| [Manifesto SHA-256](Docs/aplicacao-2026-12-07-manifesto.json) | Integridade das evidências e vídeos locais |
 
-# 2. Instalar (cria .venv64, instala skills e faz merge seguro dos MCPs com backup)
-.\Software\install.ps1 -Clients codex,antigravity,claude,qwen
+STU, STA, DOM, PRJ, DLL, bancos e vídeos ficam fora do Git. Cada exemplo informa
+como preparar a cópia local. O [contrato canônico de tags](Software/sync/tags_canonical.yaml)
+é a fonte dos arquivos de intercâmbio gerados pelo sync.
 
-# (Opcional) Para E3DataAccess COM ao vivo em bancada, informe também um Python 32-bit:
-.\Software\install.ps1 -Python32 "C:\Python312-32\python.exe" -Clients codex,claude
-```
+## Limites e contribuições
 
-Tutorial completo e smoke tests por cliente: **[Docs/INSTALACAO_E_USO.md](Docs/INSTALACAO_E_USO.md)**.
+Produção física fica bloqueada por padrão. Os roteiros Python de simulação
+restringem as escritas a `127.0.0.1:502`. A configuração do driver E3 precisa
+apontar para esse mesmo alvo. Leia os [perfis e controles OT](Docs/SEGURANCA_OT.md)
+antes de operar os softwares.
 
----
+A suíte offline passou **106 testes** na verificação final (105 na aplicação
+inicial e na revisão técnica, mais um caso de fechamento SQLite em falha).
+O [escopo e roadmap](Docs/O_QUE_FAZ_NAO_FAZ_ROADMAP.md) detalha o que permanece
+pendente. Configuração de um cliente não comprova todos os fluxos de um modelo.
 
-## Estrutura do Repositório e Exemplos
-
-| Pasta | Conteúdo |
-| :--- | :--- |
-| [Hardware/](Hardware/README.md) | Topologia de referência, perfis OT e tabela de mapeamento `%M`/`%MW` ↔ Modbus TCP |
-| [Firmware/](Firmware/README.md) | Padrões IEC 61131-3 e **2 exemplos Control Expert**: [01 Bomba](Firmware/examples/01-bomba-partida-intertravamento/README.md) e [02 Tanque PID](Firmware/examples/02-tanque-nivel-pid-alarme/README.md) |
-| [Software/](Software/README.md) | Agentes, skills, MCP `e3-live`, `sync_tags.py`, `install.ps1` e **2 exemplos Elipse E3**: [01 Faceplate Bomba](Software/examples/01-elipse-e3-faceplate-bomba/README.md) e [02 Diagnóstico Read-Only](Software/examples/02-elipse-e3-diagnostico-readonly/README.md) |
-| [Docs/](Docs/README.md) | [Instalação e Uso](Docs/INSTALACAO_E_USO.md), [Escopo/Roadmap](Docs/O_QUE_FAZ_NAO_FAZ_ROADMAP.md), [Segurança OT](Docs/SEGURANCA_OT.md), [Arquitetura Multiagente](Docs/ARQUITETURA_MULTIAGENTE.md) |
+[Contribuições dos agentes e modelos](Docs/CONTRIBUICOES.md), incluindo revisão
+técnica pelo Qwen e revisão de navegação pelo Gemini 4 Neon.

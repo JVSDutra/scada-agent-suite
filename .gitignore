@@ -9,6 +9,9 @@
 *.db
 *.sqlite
 *.sqlite3
+*.dll
+*.exe
+*.mp4
 
 # Segredos e ambiente local
 .env

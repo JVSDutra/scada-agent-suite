@@ -1,4 +1,4 @@
-# 01 — Bomba: partida, intertravamento e falha de retorno
+# CE-01 — Bomba: partida, intertravamento e falha de retorno
 
 `bomba_control.st` é um corpo de seção ST para inserir no CE. Criar a tabela de
 variáveis indicada no cabeçalho; as tags localizadas virão do sync. Usar MAST
@@ -38,8 +38,8 @@ borda para obter retomada automática.
 Da raiz do repositório, com `Firmware/requirements-test.txt` instalado:
 
 ```powershell
-python -m pytest -q -p no:cacheprovider Firmware/examples/01-bomba-partida-intertravamento
-python -m pytest -q -p no:cacheprovider Firmware/examples/01-bomba-partida-intertravamento --ce-sim
+.\.venv64\Scripts\python.exe -m pytest -q -p no:cacheprovider Firmware/examples/01-bomba-partida-intertravamento
+.\.venv64\Scripts\python.exe -m pytest -q -p no:cacheprovider Firmware/examples/01-bomba-partida-intertravamento --ce-sim
 ```
 
 O padrão executa um oráculo Python contra slave PyModbus em memória, sem porta
@@ -80,6 +80,8 @@ somente as entradas sintéticas da allowlist e lendo as saídas do programa.
 lidos e o tempo real de cada fase. A bomba ficou parada ao terminar.
 
 ![Marcha no CE](evidencias/aplicacao-2026-12-07/32_em_marcha.png)
+*Marcha lida da tabela de animação do CE.*
+
 ![Falha travada no CE](evidencias/aplicacao-2026-12-07/40_timeout_falha_travada.png)
 
 Os demais prints de partida, parada prioritária, permissivo, nova borda,
@@ -88,31 +90,13 @@ Os prints foram recortados para mostrar a janela CE; os valores não foram
 alterados. Para repetir em outra pasta, com a seção em RUN no simulador:
 
 ```powershell
-python Firmware/examples/01-bomba-partida-intertravamento/registrar_aplicacao_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
+.\.venv64\Scripts\python.exe Firmware/examples/01-bomba-partida-intertravamento/registrar_aplicacao_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
 ```
 
 O flag opcional `--captura-ps1` captura a área de trabalho e exige revisão
 dos PNGs antes de compartilhamento. O ensaio não faz build, download nem RUN.
 
-- **Suíte `pytest` (modo comportamental `pymodbus`):** **5/5 testes passaram** (`test_parada_prioritaria`, `test_permissivo_e_nova_borda`, `test_falha_travada_reset_sem_religamento`, `test_perda_retorno_em_marcha`, `test_retorno_antes_timeout`).
-- **Planilha de simulação:** [evidencias/bomba_ciclo_operacao.csv](evidencias/bomba_ciclo_operacao.csv)
 
-![Curva de estados da Bomba 01](evidencias/bomba_curva_estados.png)
-*Figura 1 — Ciclo completo validado: partida normal, parada prioritária (`%M1`), falha travada após 3 s sem retorno (`%M5`) e reset explícito (`%M6`) sem religamento automático.*
-- **Compilação real no EcoStruxure Control Expert V16.2 (`BMX P34 2020`, `02.70`):** [evidencias/ce_v162_build.json](evidencias/ce_v162_build.json) — `build_state: "built_ok"`, **`0 Error(s), 0 Warning(s)`** via `control-expert-mcp` (`PSBroker` COM, `%M0`..`%M6` declarados como `EBOOL`).
+*Falha de retorno travada no CLP simulado. Valores completos no CSV/JSON.*
 
-![Projeto bomba_v162_ok no EcoStruxure Control Expert V16.2](evidencias/ce_v162_ide.png)
-*Figura 2 — Projeto `bomba_v162_ok` (Modicon M340, compilado com 0 erros e 0 avisos) aberto no EcoStruxure Control Expert Classic V16.2 (Trial).*
-- **Execução ao vivo no Simulador PLC real do Control Expert V16.2 (`127.0.0.1:502`):** [evidencias/ce_v162_sim_run.json](evidencias/ce_v162_sim_run.json) — `pytest --ce-sim` passou **5/5 em 20.05s**, deixando `Bomba01_Ligada (%M4) = true` e `Bomba01_EstadoCodigo (%MW0) = 2` (Em Marcha) ao vivo.
-
-![Execucao real pytest --ce-sim no Simulador Control Expert V16.2](evidencias/pytest_ce_sim_terminal.png)
-*Figura 3 — Saída real do `pytest -v --ce-sim` (`5 passed in 20.05s`) e estado ao vivo lido do Simulador Control Expert V16.2 (`127.0.0.1:502`).*
-
-![Planilha bomba_ciclo_operacao.csv](evidencias/bomba_tabela_simulacao.png)
-*Figura 4 — Planilha visualizada com todas as fases testadas (Repouso, Partida, Em Marcha, Parada Prioritária, Timeout de Falha 3s e Reset sem religamento).*
-
-![Seção ST BombaControl e Build 0 Erros no Control Expert V16.2](evidencias/ce_v162_st_build.png)
-*Figura 5 — Control Expert Classic V16.2 exibindo Project Browser, código ST `BombaControl : [MAST]` e `Process succeeded : 0 Error(s) , 0 Warning(s)` antes de entrar em RUN.*
-
-![Data Editor e Simulador em RUN no Control Expert V16.2](evidencias/ce_v162_data_editor_run.png)
-*Figura 6 — Control Expert Classic V16.2 em estado `RUN` conectado ao Simulador (`TCPIP:127.0.0.1 | EQUAL | RUN | BUILT`) com o `Data Editor` aberto mostrando as variáveis `EBOOL`/`INT` (`%M0`..`%M6`, `%MW0`).*
+[Voltar aos quatro exemplos](../../../README.md) · [Todos os prints por função](evidencias/aplicacao-2026-12-07/)

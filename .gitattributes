@@ -10,3 +10,7 @@
 *.st text eol=lf
 *.xsy text eol=lf
 *.xml text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.xdb text eol=lf
+*.xdd text eol=lf

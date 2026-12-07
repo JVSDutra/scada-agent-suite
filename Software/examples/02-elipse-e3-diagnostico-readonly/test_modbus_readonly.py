@@ -76,3 +76,27 @@ def test_external_database_remains_readonly(tmp_path):
     with pytest.raises(sqlite3.OperationalError):
         abrir_banco(str(missing))
     assert not missing.exists()
+
+
+def test_main_closes_database_when_modbus_fails(monkeypatch):
+    import run_diagnostico as diag
+
+    closed = []
+    conn = abrir_banco(None)
+
+    class TrackedConnection:
+        def execute(self, *args, **kwargs):
+            return conn.execute(*args, **kwargs)
+
+        def close(self):
+            closed.append(True)
+            conn.close()
+
+    def fail(*args):
+        raise ConnectionError("Falha de comunicacao")
+
+    monkeypatch.setattr(diag, "abrir_banco", lambda path: TrackedConnection())
+    monkeypatch.setattr(diag, "consultar_modbus_readonly", fail)
+    with pytest.raises(ConnectionError, match="Falha de comunicacao"):
+        diag.main(["--modbus"])
+    assert closed == [True]

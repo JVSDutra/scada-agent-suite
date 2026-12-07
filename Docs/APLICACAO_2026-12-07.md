@@ -7,7 +7,7 @@ sem CLP físico, sem alteração do Demo E3 original instalado.
 
 | Frente | Execução e evidência |
 | --- | --- |
-| Base | 105 testes passaram; sync sem drift nas 15 tags |
+| Base | 105 testes passaram na aplicação inicial; 106 após a correção de fechamento SQLite; sync sem drift nas 15 tags |
 | Bomba CE | Build 0 erros/0 avisos, transferência, RUN/EQUAL, pytest real 5/5 e roteiro de 15 fases |
 | Tanque CE | DFB completo, chamadora e DDT importados; build 0 erros/0 avisos; RUN/EQUAL; controle real e planta Python por 180 s |
 | Faceplate E3 6.9 | Tela local criada, dois eventos compilados, comandos/retorno/permissivo/qualidade/falha/reset exercitados no Viewer |
@@ -87,13 +87,43 @@ O ensaio não certifica precisão temporal do simulador sob carga Windows.
 
 ## Limites e estado final
 
-O E3 demonstra a interface por objetos locais da tela e teclas, sem tags de
-servidor associadas ao CE. A qualidade e a rejeição são sintéticas; a falha
+A primeira tela E3 demonstrou a interface por objetos locais e teclas, sem tags de
+servidor associadas ao CE. O complemento integrado abaixo substitui essa limitação
+para os comandos e estados da bomba. A qualidade e a rejeição são sintéticas; a falha
 é injetada no Viewer. O temporizador de 3 s foi testado no CE separadamente.
 O histórico consultado é a fixture, não um histórico coletado do Demo.
 
 Continuam fora desta validação: hardware físico, reinícios frios/quentes,
-falha de sensor, overrun e integração completa E3↔CE com qualidade real.
+falha de sensor, overrun e integração do tanque no E3, perda e recuperação de comunicação E3↔CE.
 Ao final foi verificado: bomba desligada com parada solicitada e tanque em
 manual com MV=0. O simulador pode permanecer em RUN; a conexão de engenharia
 é encerrada no fechamento da sessão.
+
+## Complemento: bomba integrada E3↔simulador em 07/12/2026
+
+Após a revisão de Qwen e Neon, o operador baixou o driver Modbus.dll da Elipse.
+A assinatura digital foi conferida (válida). Driver Modicon Modbus 4.0.18 / IOKit
+3.0.25 foi selecionado no Driver1 da cópia do Demo e configurado em ModbusTCP,
+Ethernet, 127.0.0.1:502, endereço inicial zero, sem reconexão automática.
+
+A nova tela Bomba01_Integrada cria IOTags temporárias e links unidirecionais.
+Comandos do Viewer passaram pelo driver até o CE; saída e estado foram lidos
+do ST. Qualidade real 192, partida, parada, permissivo, falha temporizada,
+retorno tardio e reset foram observados. Um cliente Modbus independente, sem
+escrita, registrou 41 mudanças e conferiu marcha, partida, falha, reset sem
+religamento e estado final parado. [Procedimento e prints por função](../Software/examples/01-elipse-e3-faceplate-bomba/INTEGRACAO_CE.md).
+
+O terceiro vídeo, 03_integracao_e3_ce.mp4, registra 2 min dessa tela integrada,
+H.264 10 fps sem áudio. A primeira tentativa de gravação falhou por altura
+ímpar; o arquivo final usa padding para dimensão par e foi decodificado até o
+fim sem erros. Os dois vídeos anteriores continuam correspondendo aos ensaios
+anteriores; o vídeo E3 anterior é local e não demonstra integração.
+
+A perda de comunicação e sua recuperação não foram exercitadas. O diagnóstico
+continua usando histórico de exemplo. O driver e os projetos binários continuam
+fora do Git. Não há alegação de validação física ou de produção.
+
+A organização pública foi consolidada com títulos CE-01/CE-02/E3-01/E3-02,
+miniaturas, links aos resultados, instruções e contribuições. As revisões foram
+somente leitura do commit 05b3173; a integração nova e a versão final foram
+verificadas pelo Codex, sem alegar nova aprovação dos revisores.

@@ -23,7 +23,7 @@ Este guia cobre a instalação no **Windows 10/11**, a distinção entre o que r
 O instalador faz **backup prévio** e **merge idempotente** (nunca sobrescreve suas configurações existentes):
 
 ```powershell
-cd C:\Users\joaov\Agentes\MilpaTec\repos\scada-agent-suite
+cd C:\CAMINHO_DO_CLONE\scada-agent-suite
 
 # 1. Visualizar o que será alterado sem gravar nada (dry-run)
 powershell -ExecutionPolicy Bypass -File .\Software\install.ps1 -WhatIf

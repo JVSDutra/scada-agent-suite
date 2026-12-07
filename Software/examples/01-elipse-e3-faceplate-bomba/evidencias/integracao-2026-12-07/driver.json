@@ -1,0 +1,9 @@
+{
+  "arquivo": "Modbus.dll",
+  "versao": "4.0.18",
+  "IOKit": "3.0.25",
+  "origem": "ZIP baixado pelo operador do site oficial Elipse",
+  "assinatura": "Valid; Elipse Software Ltda (Get-AuthenticodeSignature)",
+  "sha256": "54fe17f357d55f4eab739abf4fdb348817cbdd39269719d3273bf56a46b1aadb",
+  "destino": "cópia do Demo local, Driver1; DLL fora do Git"
+}

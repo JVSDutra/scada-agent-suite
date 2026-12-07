@@ -1,4 +1,4 @@
-# 02 — Tanque: nível, PID e alarmes
+# CE-02 — Tanque: nível, PID e alarmes
 
 CPU de referência: **Modicon M340 BMX P34 2020**. Criar projeto correspondente
 no Control Expert e configurar **MAST periódica de 100 ms**. O DFB usa `dt=0.1 s`
@@ -67,7 +67,7 @@ travamento. H e HH podem estar ativos simultaneamente, assim como L e LL:
 ## Testes comportamentais
 
 ```powershell
-python -m pytest -q -p no:cacheprovider Firmware/examples/02-tanque-nivel-pid-alarme
+.\.venv64\Scripts\python.exe -m pytest -q -p no:cacheprovider Firmware/examples/02-tanque-nivel-pid-alarme
 ```
 
 Executar da raiz. O modelo dinâmico usa `dPV/dt = 0.12*MV - 0.08*PV`, limitado a
@@ -103,12 +103,14 @@ executou em Python local**. Resultado: PV=59,99994%, SP=60%, MV=39,99996% e
 AlarmeWord=0. Não houve tanque físico nesse ensaio.
 
 ![Resposta real do PID no CE](evidencias/aplicacao-2026-12-07/curva_pid_ce_real.png)
+*PID no CE, planta em Python: PV converge para 60% e MV para 40%.*
+
 ![Alarme H e HH no CE](evidencias/aplicacao-2026-12-07/65_alarme_pv_90.png)
 
 Para reproduzir, usar uma exportação XEF do exemplo da bomba como base:
 
 ```powershell
-python Firmware/examples/02-tanque-nivel-pid-alarme/gerar_importacao_ce.py --base-xef BASE.xef --saida PASTA_TEMP
+.\.venv64\Scripts\python.exe Firmware/examples/02-tanque-nivel-pid-alarme/gerar_importacao_ce.py --base-xef BASE.xef --saida PASTA_TEMP
 ```
 
 O gerador usa o ST e as tags canônicas, acrescenta os pinos de interface
@@ -118,7 +120,7 @@ salvar uma cópia STU, conectar somente a `127.0.0.1:502`, transferir com o
 simulador parado e colocar em RUN. Depois, sem outro escritor concorrente:
 
 ```powershell
-python Firmware/examples/02-tanque-nivel-pid-alarme/registrar_tanque_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
+.\.venv64\Scripts\python.exe Firmware/examples/02-tanque-nivel-pid-alarme/registrar_tanque_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
 ```
 
 O ensaio termina em manual com MV=0. As escritas de PV são entradas sintéticas
@@ -126,17 +128,11 @@ de simulação; não usar o roteiro em CLP físico. Para prints, abrir a tabela
 animada antes do ensaio e fornecer `--captura-ps1 CAMINHO_DO_SCRIPT`.
 
 
-## Evidências de Execução
+*PV=90% ativa H e HH; valores lidos do DFB executado no CE.*
 
-- **Suíte `pytest` (modelo dinâmico + slave `pymodbus`):** **7/7 testes passaram** (convergência em SP=60%, saturação/anti-windup superior e inferior, transição manual/auto, derivada na medição, histerese de alarmes HH/H/L/LL e word order `REAL` low-word-first).
-- **Planilha de resposta dinâmica:** [evidencias/tanque_pid_resposta.csv](evidencias/tanque_pid_resposta.csv)
+As evidências de 18 e 17 verificações pertencem aos dois ensaios registrados.
+O roteiro atual reúne os cenários e produz 20 verificações; ainda não foi
+reexecutado inteiro nessa forma consolidada. Os casos adicionais foram
+exercitados no replay, sem contá-los duas vezes como casos independentes.
 
-![Resposta PID, Anti-Windup, Manual/Auto e Alarmes](evidencias/tanque_pid_curva.png)
-*Figura 2 — Resposta dinâmica do DFB PID: convergência para 60%, degrau para 92% com saturação de válvula e disparo de alarmes H/HH, passagem para Manual (t=85 s) e retorno bumpless para Automático (t=100 s).*
-- **Compilação das variáveis canônicas e lógica de alarme/limite no Control Expert V16.2 (`BMX P34 2020`, `02.70`):** [evidencias/ce_v162_build.json](evidencias/ce_v162_build.json) — `build_state: "built_ok"`, **`0 Error(s), 0 Warning(s)`** via `control-expert-mcp` (`Tanque01_ModoAuto` como `EBOOL` em `%M20` e `REAL`/`INT` em `%MW100..%MW109` / `%MW10`). *(Nota: a definição DFB completa de `tanque_dfb.st` e a importação de `tanque_ddt.xdd` permanecem para validação interativa no editor DFB/DDT.)*
-
-![Projeto tanque_v162 no EcoStruxure Control Expert V16.2](evidencias/ce_v162_ide.png)
-*Figura 3 — Projeto `tanque_v162` (variáveis canônicas e lógica de alarme/limite compiladas com 0 erros) aberto no EcoStruxure Control Expert Classic V16.2 (Trial).*
-
-![Planilha tanque_pid_resposta.csv](evidencias/tanque_tabela_simulacao.png)
-*Figura 4 — Amostras da planilha `tanque_pid_resposta.csv` evidenciando convergência, saturação anti-windup, alarmes H/HH (`AlarmeWord` 2/3), modo Manual e retorno Automático (`7/7 pytest PASSED`).*
+[Voltar aos quatro exemplos](../../../README.md) · [Todos os prints e amostras](evidencias/aplicacao-2026-12-07/)

@@ -1,3 +1,11 @@
+# Registros históricos do E3 — antes da aplicação funcional
+
+O conteúdo abaixo descreve uma etapa anterior. As observações de scripts sem
+lógica são históricas, superadas pela aplicação local e pela integração
+Modbus de 07/12/2026. Para o estado atual, abra o [README do exemplo](../README.md).
+
+---
+
 # Evidências e operação do Elipse E3
 
 **Data da execução:** 07/12/2026
