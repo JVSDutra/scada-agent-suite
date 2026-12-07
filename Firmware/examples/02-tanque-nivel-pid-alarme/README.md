@@ -92,3 +92,6 @@ inválido e comparação do PID carregado com o modelo dinâmico.
 ![Resposta PID, Anti-Windup, Manual/Auto e Alarmes](evidencias/tanque_pid_curva.png)
 *Figura 2 — Resposta dinâmica do DFB PID: convergência para 60%, degrau para 92% com saturação de válvula e disparo de alarmes H/HH, passagem para Manual (t=85 s) e retorno bumpless para Automático (t=100 s).*
 - **Compilação das variáveis canônicas e lógica de alarme/limite no Control Expert V16.2 (`BMX P34 2020`, `02.70`):** [evidencias/ce_v162_build.json](evidencias/ce_v162_build.json) — `build_state: "built_ok"`, **`0 Error(s), 0 Warning(s)`** via `control-expert-mcp` (`Tanque01_ModoAuto` como `EBOOL` em `%M20` e `REAL`/`INT` em `%MW100..%MW109` / `%MW10`). *(Nota: a definição DFB completa de `tanque_dfb.st` e a importação de `tanque_ddt.xdd` permanecem para validação interativa no editor DFB/DDT.)*
+
+![Projeto tanque_v162 no EcoStruxure Control Expert V16.2](evidencias/ce_v162_ide.png)
+*Figura 3 — Projeto `tanque_v162` (variáveis canônicas e lógica de alarme/limite compiladas com 0 erros) aberto no EcoStruxure Control Expert Classic V16.2 (Trial).*
