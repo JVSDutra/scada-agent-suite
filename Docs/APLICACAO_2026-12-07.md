@@ -10,7 +10,7 @@ sem CLP físico, sem alteração do Demo E3 original instalado.
 | Base | 105 testes passaram na aplicação inicial; 106 após a correção de fechamento SQLite; sync sem drift nas 15 tags |
 | Bomba CE | Build 0 erros/0 avisos, transferência, RUN/EQUAL, pytest real 5/5 e roteiro de 15 fases |
 | Tanque CE | DFB completo, chamadora e DDT importados; build 0 erros/0 avisos; RUN/EQUAL; controle real e planta Python por 180 s |
-| Faceplate E3 6.9 | Tela local criada, dois eventos compilados, comandos/retorno/permissivo/qualidade/falha/reset exercitados no Viewer |
+| Faceplate E3 6.9 | Tela local e tela integrada ao simulador; Modbus 4.0.18, comandos e estados da bomba verificados; qualidade real 192 |
 | Diagnóstico | Fixture SQLite e Modbus ao vivo; sete testes novos de leitura, fechamento, ausência de retry e banco existente protegido |
 
 O ensaio do tanque terminou com PV=59,99994%, SP=60%, MV=39,99996% e

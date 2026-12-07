@@ -7,7 +7,8 @@
 - **Verificado:** 106 testes offline, sync sem drift, 41 mudanças lidas por observador independente; partida/marcha/parada/falha/reset e permissivo via E3. Vídeo integrado de 2 min decodificado sem erro.
 - **Estado final:** coils 0–6 = 0,1,0,0,0,0,0 e estado 0. Driver carregado na cópia temporária do Demo; backups em WORK/backup-antes-integracao. Projetos/DLL/vídeos fora do Git.
 - **Pendente:** perda/recuperação da comunicação, integração do tanque no E3, histórico real e hardware físico. Roteiro PID consolidado de 20 verificações ainda não reexecutado como conjunto; casos foram cobertos nos dois ensaios anteriores.
-- **Próximo passo:** usar os quatro títulos do README e INTEGRACAO_CE.md para reproduzir. A publicação e o envio ao Marcelo serão conferidos no fechamento.
+- **Fechamento:** publicação autorizada concluída em origin/main, alteração técnica 015fcea; hash remoto e README público conferidos. Resumo autorizado enviado ao destinatário confirmado pelo operador, com sucesso informado pela ponte WhatsApp. Sem contatos ou cópia da mensagem no Git.
+- **Próximo passo:** usar os quatro títulos do README e INTEGRACAO_CE.md para reproduzir; exercer as pendências de comunicação e integração do tanque quando solicitado.
 
 ### Aplicação anterior
 
