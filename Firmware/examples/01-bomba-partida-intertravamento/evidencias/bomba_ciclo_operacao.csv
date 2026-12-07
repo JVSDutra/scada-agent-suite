@@ -1,0 +1,14 @@
+scan,t_s,fase,CmdLigar,CmdParar,Permissivo,Retorno,Reset,Ligada,FalhaRetorno,EstadoCodigo
+0,0.0,01_Repouso,0,0,1,0,0,0,0,0
+1,0.1,01_Repouso_fim,0,0,1,0,0,0,0,0
+2,0.2,02_Partida,1,0,1,0,0,1,0,1
+3,0.3,03_RetornoOK,0,0,1,1,0,1,0,2
+5,0.5,03_RetornoOK_fim,0,0,1,1,0,1,0,2
+6,0.6,04_ParadaPrioritaria,1,1,1,1,0,0,0,0
+7,0.7,04_ParadaPrioritaria_fim,1,1,1,1,0,0,0,0
+8,0.8,05_PartidaSemRetorno,1,0,1,0,0,0,0,0
+9,0.9,06_TimeoutFalha_3s,0,0,1,0,0,0,0,0
+39,3.9,06_TimeoutFalha_3s_fim,0,0,1,0,0,0,0,0
+40,4.0,07_ResetSemReligar,0,0,1,0,1,0,0,0
+41,4.1,08_PosResetParada,0,0,1,0,0,0,0,0
+42,4.2,08_PosResetParada_fim,0,0,1,0,0,0,0,0

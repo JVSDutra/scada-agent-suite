@@ -1,0 +1,99 @@
+{
+  "e3_live_mcp_status": {
+    "ok": true,
+    "profile": "simulador",
+    "mode": "simulado",
+    "backend": "SQLite + memoria (simulado)",
+    "connection": "simulado_local",
+    "session_id": "49adcbafc4fa480b931dc4b187670852",
+    "python_bitness": 64,
+    "write_enabled": false,
+    "approval_configured": false,
+    "allowlist": [],
+    "predefined_queries": [
+      "bad_quality",
+      "recent_history",
+      "tag_summary"
+    ],
+    "contract_tools": [
+      "e3_status",
+      "e3_backup_project",
+      "e3_inspect_exports",
+      "e3_read_tag",
+      "e3_write_tag",
+      "e3_query_history",
+      "e3_launch_or_attach_studio"
+    ],
+    "sanitization": "ativo",
+    "com_error": null
+  },
+  "inspect_example_01": {
+    "ok": true,
+    "files": [
+      {
+        "name": "gerar_objetos_e3.vbs",
+        "kind": "vbs",
+        "encoding": "cp1252",
+        "size_bytes": 1034,
+        "ok": true,
+        "issues": [],
+        "injection_suspected": false,
+        "line_count": 22
+      },
+      {
+        "name": "XcBomba_scripts.vbs",
+        "kind": "vbs",
+        "encoding": "cp1252",
+        "size_bytes": 1879,
+        "ok": true,
+        "issues": [],
+        "injection_suspected": false,
+        "line_count": 56
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "vbs": 2,
+      "vbs_ok": 2,
+      "csv": 0
+    }
+  },
+  "inspect_sync_generated": {
+    "ok": true,
+    "files": [
+      {
+        "name": "import_tags.vbs",
+        "kind": "vbs",
+        "encoding": "cp1252",
+        "size_bytes": 3117,
+        "ok": true,
+        "issues": [],
+        "injection_suspected": false,
+        "line_count": 30
+      },
+      {
+        "name": "tags_e3.csv",
+        "kind": "csv",
+        "encoding": "utf-8",
+        "size_bytes": 1285,
+        "ok": true,
+        "issues": [],
+        "injection_suspected": false,
+        "line_count": 16
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "vbs": 1,
+      "vbs_ok": 1,
+      "csv": 1
+    }
+  },
+  "e3dataaccess_com_local": {
+    "prog_id": "E3DataAccess.E3DataAccessManager",
+    "is_read_only": false,
+    "connection_state": 1,
+    "domain_state": 0,
+    "active_server": ""
+  }
+}

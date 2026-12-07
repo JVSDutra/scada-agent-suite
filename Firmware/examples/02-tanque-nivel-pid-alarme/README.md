@@ -82,3 +82,12 @@ Não compila nem executa `tanque_dfb.st`. Não há modo CE real para este tanque
 `--ce-sim` seleciona somente o backend da bomba. Permanecem pendentes no CE:
 importação DDT, compilação DFB/chamadora, varredura real, reinício, sensor
 inválido e comparação do PID carregado com o modelo dinâmico.
+
+
+## Evidências de Execução
+
+- **Suíte `pytest` (modelo dinâmico + slave `pymodbus`):** **7/7 testes passaram** (convergência em SP=60%, saturação/anti-windup superior e inferior, transição manual/auto, derivada na medição, histerese de alarmes HH/H/L/LL e word order `REAL` low-word-first).
+- **Planilha de resposta dinâmica:** [evidencias/tanque_pid_resposta.csv](evidencias/tanque_pid_resposta.csv)
+
+![Resposta PID, Anti-Windup, Manual/Auto e Alarmes](evidencias/tanque_pid_curva.png)
+*Figura 2 — Resposta dinâmica do DFB PID: convergência para 60%, degrau para 92% com saturação de válvula e disparo de alarmes H/HH, passagem para Manual (t=85 s) e retorno bumpless para Automático (t=100 s).*

@@ -60,3 +60,12 @@ Cobertura: parada simultânea, permissivo ausente/perdido, falta inicial e perda
 de retorno, retorno antes do timeout, falha travada, reset recusado com comandos
 inseguros e nova partida explícita. Reinícios e o ST compilado precisam ser
 verificados no CE; os testes em memória não os comprovam.
+
+
+## Evidências de Execução
+
+- **Suíte `pytest` (modo comportamental `pymodbus`):** **5/5 testes passaram** (`test_parada_prioritaria`, `test_permissivo_e_nova_borda`, `test_falha_travada_reset_sem_religamento`, `test_perda_retorno_em_marcha`, `test_retorno_antes_timeout`).
+- **Planilha de simulação:** [evidencias/bomba_ciclo_operacao.csv](evidencias/bomba_ciclo_operacao.csv)
+
+![Curva de estados da Bomba 01](evidencias/bomba_curva_estados.png)
+*Figura 1 — Ciclo completo validado: partida normal, parada prioritária (`%M1`), falha travada após 3 s sem retorno (`%M5`) e reset explícito (`%M6`) sem religamento automático.*

@@ -78,3 +78,28 @@ powershell -ExecutionPolicy Bypass -File .\Software\install.ps1 -Uninstall
 ### Cenário C — Operar o Elipse E3 ao Vivo (Runtime + Engenharia)
 1. **Runtime (`E3Server` / Histórico):** peça ao agente (skill `milpatec-elipse-e3`): *"Use `e3_status` e `e3_query_history` para diagnosticar os últimos alarmes críticos"*.
 2. **Engenharia (`E3Studio`):** peça para rodar `e3_backup_project` antes de qualquer alteração, revisar/gerar `.vbs` (`CP1252`) ou CSVs e, se precisar importar no `E3Studio`, siga o fluxo manual/gated descrito em [Software/examples/01-elipse-e3-faceplate-bomba/README.md](../Software/examples/01-elipse-e3-faceplate-bomba/README.md).
+
+
+---
+
+## 5. Como Instalar o EcoStruxure Control Expert (Trial 30 Dias) e Simular os Exemplos
+
+Se o **EcoStruxure Control Expert** ainda não estiver instalado na máquina, há duas formas práticas de testar os exemplos de CLP:
+
+### Opção A — Software Oficial Schneider (Trial Gratuito de 30 Dias com Simulador PLC)
+1. **Download da mídia oficial (`.iso`):** acesse a página oficial do [EcoStruxure Control Expert](https://www.se.com/us/en/product-range/548-ecostruxure-control-expert-%28unity-pro%29/) no portal da Schneider Electric (requer conta gratuita) e baixe a versão mais recente (ex.: V15.3 / V16.x).
+2. **Dica importante de instalação (VM):** se a máquina já tiver *Unity Pro* antigo, instale o Control Expert dentro de uma **VM Windows** limpa para evitar conflito de licenças.
+3. **Ativação automática do Trial:** na primeira abertura, o *Schneider Electric License Manager* ativa automaticamente uma **licença de avaliação de 30 dias** com recursos completos (incluindo o **PLC Simulator**).
+4. **Como simular os Exemplos 01 e 02 no próprio software:**
+   - Crie um projeto para **Modicon M340 (`BMX P34 2020`)** com task **MAST periódica de 100 ms**.
+   - Importe `Software\sync\generated\tags.xsy` (tabela de variáveis/símbolos).
+   - Copie o código de `Firmware\examples\01-bomba-partida-intertravamento\bomba_control.st` (ou crie o DFB `TANQUE_PID` de `02-tanque-nivel-pid-alarme\tanque_dfb.st`).
+   - Em *PLC → Set Address*, selecione **Simulator** (`127.0.0.1`), faça **Build Changes / Rebuild All**, conecte (*Connect*), transfira (*Transfer Project to PLC*) e coloque o simulador em **RUN**.
+   - Rode a suíte contra o simulador real:
+     ```powershell
+     python -m pytest -q Firmware/examples/01-bomba-partida-intertravamento --ce-sim
+     ```
+
+### Opção B — Sem Licença / Gratuito Indefinidamente (Simulação Comportamental ou OpenPLC/CODESYS)
+- **Neste repositório (imediato, zero instalação Schneider):** rode `python -m pytest Firmware Software` — valida a lógica comportamental, o modelo dinâmico do tanque, os registradores Modbus (`pymodbus`) e o sincronismo `.xsy`/`.csv`/`.vbs`.
+- **Alternativa IEC 61131-3 gratuita:** caso queira compilar ST em um runtime gratuito após expirar o trial de 30 dias, use **OpenPLC Editor + OpenPLC Runtime** ou **CODESYS V3.5 (Control Win V3)** para validar a lógica ST/PID antes de levar ao Control Expert do cliente.

@@ -29,3 +29,12 @@ python Software/examples/02-elipse-e3-diagnostico-readonly/run_diagnostico.py --
 - Consultas de histórico via `e3_query_history` (consulta **predefinida**; nunca SQL arbitrário).
 - Modbus TCP não possui autenticação nem criptografia — não é fronteira de segurança; leitura apenas em **Simulador** (`127.0.0.1:502`).
 - `E3DataAccess` requer processo **32-bit** e conexão serializada (mesma thread).
+
+
+## Evidências de Execução
+
+- **Saída verificada do `run_diagnostico.py`:** carregou `sample_e3_hist.sql` em SQLite efêmero (`PRAGMA query_only = ON`), listou 2 alarmes (`Tanque01_NivelPV` HH prioridade 1 e `Bomba01.FalhaRetorno` H qualidade `BAD`) e consultou o histórico de `Bomba01.Ligada`.
+- **Planilha exportada:** [evidencias/e3_diagnostico_alarmes.csv](evidencias/e3_diagnostico_alarmes.csv)
+
+![Resumo de alarmes e histórico E3 read-only](evidencias/e3_diagnostico_resumo.png)
+*Figura 3 — Diagnóstico read-only dos alarmes e tags históricas carregados da fixture SQL.*

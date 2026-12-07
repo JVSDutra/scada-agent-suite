@@ -1,0 +1,3 @@
+Timestamp,Tag,Valor,Qualidade,Nivel,Prioridade
+2026-12-06 08:40:00,Tanque01_NivelPV,92.0,GOOD,HH,1
+2026-12-06 08:12:00,Bomba01.FalhaRetorno,1.0,BAD,H,2
