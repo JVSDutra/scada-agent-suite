@@ -1,0 +1,242 @@
+version: "1.0"
+project: "draft-scada-agent-suite"
+modbus_convention:
+  mw_base_offset: 0
+  coil_base_offset: 0
+  real_word_order: "low_word_first"
+
+tags:
+  # --- Exemplo 01: Bomba (Partida, Intertravamento e Falha) ---
+  - name_ce: "Bomba01_CmdLigar"
+    path_e3: "Bomba01.CmdLigar"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M0"
+    modbus_area: "coil"
+    modbus_offset: 0
+    words: 1
+    direction: "RW"
+    unit: ""
+    scale: 1.0
+    description: "Comando de partida da Bomba 01 (pulso/estado)"
+    alarms: []
+
+  - name_ce: "Bomba01_CmdParar"
+    path_e3: "Bomba01.CmdParar"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M1"
+    modbus_area: "coil"
+    modbus_offset: 1
+    words: 1
+    direction: "RW"
+    unit: ""
+    scale: 1.0
+    description: "Comando de parada prioritaria da Bomba 01"
+    alarms: []
+
+  - name_ce: "Bomba01_PermissivoNivel"
+    path_e3: "Bomba01.PermissivoNivel"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M2"
+    modbus_area: "coil"
+    modbus_offset: 2
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "Permissivo de nivel minimo no tanque de succao"
+    alarms: []
+
+  - name_ce: "Bomba01_RetornoMarcha"
+    path_e3: "Bomba01.RetornoMarcha"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M3"
+    modbus_area: "coil"
+    modbus_offset: 3
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "Confirmacao fisica de marcha (contator/fluxostato)"
+    alarms: []
+
+  - name_ce: "Bomba01_Ligada"
+    path_e3: "Bomba01.Ligada"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M4"
+    modbus_area: "coil"
+    modbus_offset: 4
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "Saida de acionamento da Bomba 01"
+    alarms: []
+
+  - name_ce: "Bomba01_FalhaRetorno"
+    path_e3: "Bomba01.FalhaRetorno"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M5"
+    modbus_area: "coil"
+    modbus_offset: 5
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "Falha travada por divergencia comando vs retorno"
+    alarms:
+      - level: "H"
+        priority: 2
+        message: "Falha de retorno de marcha na Bomba 01"
+
+  - name_ce: "Bomba01_CmdReset"
+    path_e3: "Bomba01.CmdReset"
+    group: "bomba01"
+    iec_type: "BOOL"
+    ce_address: "%M6"
+    modbus_area: "coil"
+    modbus_offset: 6
+    words: 1
+    direction: "RW"
+    unit: ""
+    scale: 1.0
+    description: "Reset explicito de falha (sem religamento automatico)"
+    alarms: []
+
+  - name_ce: "Bomba01_EstadoCodigo"
+    path_e3: "Bomba01.EstadoCodigo"
+    group: "bomba01"
+    iec_type: "INT"
+    ce_address: "%MW0"
+    modbus_area: "holding"
+    modbus_offset: 0
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "0=Parada, 1=Partindo, 2=Em Marcha, 3=Falha"
+    alarms: []
+
+  # --- Exemplo 02: Tanque (Nivel PID e Alarmes ISA 18.2) ---
+  - name_ce: "Tanque01_ModoAuto"
+    path_e3: "Tanque01.ModoAuto"
+    group: "tanque01"
+    iec_type: "BOOL"
+    ce_address: "%M20"
+    modbus_area: "coil"
+    modbus_offset: 20
+    words: 1
+    direction: "RW"
+    unit: ""
+    scale: 1.0
+    description: "TRUE=Automatico (PID), FALSE=Manual"
+    alarms: []
+
+  - name_ce: "Tanque01_NivelPV"
+    path_e3: "Tanque01.NivelPV"
+    group: "tanque01"
+    iec_type: "REAL"
+    ce_address: "%MW100"
+    modbus_area: "holding"
+    modbus_offset: 100
+    words: 2
+    direction: "R"
+    unit: "%"
+    scale: 1.0
+    description: "Variavel de processo - Nivel do Tanque 01 (0-100%)"
+    alarms:
+      - level: "HH"
+        threshold: 90.0
+        deadband: 2.0
+        priority: 1
+        message: "Nivel Muito Alto no Tanque 01"
+      - level: "H"
+        threshold: 80.0
+        deadband: 2.0
+        priority: 2
+        message: "Nivel Alto no Tanque 01"
+      - level: "L"
+        threshold: 20.0
+        deadband: 2.0
+        priority: 2
+        message: "Nivel Baixo no Tanque 01"
+      - level: "LL"
+        threshold: 10.0
+        deadband: 2.0
+        priority: 1
+        message: "Nivel Muito Baixo no Tanque 01"
+
+  - name_ce: "Tanque01_NivelSP"
+    path_e3: "Tanque01.NivelSP"
+    group: "tanque01"
+    iec_type: "REAL"
+    ce_address: "%MW102"
+    modbus_area: "holding"
+    modbus_offset: 102
+    words: 2
+    direction: "RW"
+    unit: "%"
+    scale: 1.0
+    description: "Setpoint de nivel do Tanque 01 (0-100%)"
+    alarms: []
+
+  - name_ce: "Tanque01_ValvulaMV"
+    path_e3: "Tanque01.ValvulaMV"
+    group: "tanque01"
+    iec_type: "REAL"
+    ce_address: "%MW104"
+    modbus_area: "holding"
+    modbus_offset: 104
+    words: 2
+    direction: "RW"
+    unit: "%"
+    scale: 1.0
+    description: "Saida manipulada da valvula de controle (0-100%)"
+    alarms: []
+
+  - name_ce: "Tanque01_Kp"
+    path_e3: "Tanque01.Kp"
+    group: "tanque01"
+    iec_type: "REAL"
+    ce_address: "%MW106"
+    modbus_area: "holding"
+    modbus_offset: 106
+    words: 2
+    direction: "RW"
+    unit: ""
+    scale: 1.0
+    description: "Ganho proporcional do PID"
+    alarms: []
+
+  - name_ce: "Tanque01_Ki"
+    path_e3: "Tanque01.Ki"
+    group: "tanque01"
+    iec_type: "REAL"
+    ce_address: "%MW108"
+    modbus_area: "holding"
+    modbus_offset: 108
+    words: 2
+    direction: "RW"
+    unit: "1/s"
+    scale: 1.0
+    description: "Ganho integral do PID"
+    alarms: []
+
+  - name_ce: "Tanque01_AlarmeWord"
+    path_e3: "Tanque01.AlarmeWord"
+    group: "tanque01"
+    iec_type: "INT"
+    ce_address: "%MW10"
+    modbus_area: "holding"
+    modbus_offset: 10
+    words: 1
+    direction: "R"
+    unit: ""
+    scale: 1.0
+    description: "Bitmask de alarmes: bit0=HH, bit1=H, bit2=L, bit3=LL"
+    alarms: []

@@ -1,0 +1,37 @@
+# Binários e projetos proprietários (nunca versionar no Git)
+*.stu
+*.sta
+*.dom
+*.prj
+*.lib
+*.e3
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# Segredos e ambiente local
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*secrets*
+!*secrets*.example
+
+# Python / venvs / testes
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv32/
+.venv64/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Logs e saídas temporárias
+*.log
+outputs/
+tmp/
