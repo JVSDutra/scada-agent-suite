@@ -1,0 +1,8 @@
+# e3-live MCP — dependencias pinadas (06/12/2026)
+# mcp 2.x: FastMCP foi renomeado para MCPServer (mcp.server.mcpserver).
+mcp==2.3.0
+PyYAML==6.0.4
+pymodbus==3.16.3
+pytest==9.2.0
+# COM E3DataAccess exige Python 32-bit + pywin32; em x64/CI o servidor cai no modo simulado.
+pywin32==312; sys_platform == "win32"

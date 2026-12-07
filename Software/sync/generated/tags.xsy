@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ControlExpertSymbols version="1.0" project="draft-scada-agent-suite" canonicalSha256="01584d552dcfa76577d6bbf35dc72b74964450a9119696be8111b34a3cb390b7">
+  <Variable name="Bomba01_CmdLigar" dataType="BOOL" address="%M0" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="0" comment="Comando de partida da Bomba 01 (pulso/estado)" />
+  <Variable name="Bomba01_CmdParar" dataType="BOOL" address="%M1" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="1" comment="Comando de parada prioritaria da Bomba 01" />
+  <Variable name="Bomba01_CmdReset" dataType="BOOL" address="%M6" group="bomba01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="6" comment="Reset explicito de falha (sem religamento automatico)" />
+  <Variable name="Bomba01_EstadoCodigo" dataType="INT" address="%MW0" group="bomba01" direction="R" unit="" scale="1.0" words="1" modbusArea="holding" modbusOffset="0" comment="0=Parada, 1=Partindo, 2=Em Marcha, 3=Falha" />
+  <Variable name="Bomba01_FalhaRetorno" dataType="BOOL" address="%M5" group="bomba01" direction="R" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="5" comment="Falha travada por divergencia comando vs retorno" />
+  <Variable name="Bomba01_Ligada" dataType="BOOL" address="%M4" group="bomba01" direction="R" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="4" comment="Saida de acionamento da Bomba 01" />
+  <Variable name="Bomba01_PermissivoNivel" dataType="BOOL" address="%M2" group="bomba01" direction="R" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="2" comment="Permissivo de nivel minimo no tanque de succao" />
+  <Variable name="Bomba01_RetornoMarcha" dataType="BOOL" address="%M3" group="bomba01" direction="R" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="3" comment="Confirmacao fisica de marcha (contator/fluxostato)" />
+  <Variable name="Tanque01_AlarmeWord" dataType="INT" address="%MW10" group="tanque01" direction="R" unit="" scale="1.0" words="1" modbusArea="holding" modbusOffset="10" comment="Bitmask de alarmes: bit0=HH, bit1=H, bit2=L, bit3=LL" />
+  <Variable name="Tanque01_Ki" dataType="REAL" address="%MW108" group="tanque01" direction="RW" unit="1/s" scale="1.0" words="2" modbusArea="holding" modbusOffset="108" comment="Ganho integral do PID" />
+  <Variable name="Tanque01_Kp" dataType="REAL" address="%MW106" group="tanque01" direction="RW" unit="" scale="1.0" words="2" modbusArea="holding" modbusOffset="106" comment="Ganho proporcional do PID" />
+  <Variable name="Tanque01_ModoAuto" dataType="BOOL" address="%M20" group="tanque01" direction="RW" unit="" scale="1.0" words="1" modbusArea="coil" modbusOffset="20" comment="TRUE=Automatico (PID), FALSE=Manual" />
+  <Variable name="Tanque01_NivelPV" dataType="REAL" address="%MW100" group="tanque01" direction="R" unit="%" scale="1.0" words="2" modbusArea="holding" modbusOffset="100" comment="Variavel de processo - Nivel do Tanque 01 (0-100%)" />
+  <Variable name="Tanque01_NivelSP" dataType="REAL" address="%MW102" group="tanque01" direction="RW" unit="%" scale="1.0" words="2" modbusArea="holding" modbusOffset="102" comment="Setpoint de nivel do Tanque 01 (0-100%)" />
+  <Variable name="Tanque01_ValvulaMV" dataType="REAL" address="%MW104" group="tanque01" direction="RW" unit="%" scale="1.0" words="2" modbusArea="holding" modbusOffset="104" comment="Saida manipulada da valvula de controle (0-100%)" />
+</ControlExpertSymbols>

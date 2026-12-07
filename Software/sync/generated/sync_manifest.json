@@ -1,0 +1,9 @@
+{
+  "canonical_sha256": "01584d552dcfa76577d6bbf35dc72b74964450a9119696be8111b34a3cb390b7",
+  "files": {
+    "import_tags.vbs": "8b044f0929a8ab7dc2e6fbe493b6e66a4cb090864e5144e8f44d7c1d4fc8abb5",
+    "tags.xsy": "b017e68a2955a6433d74da498c368cc8e09a34ee8776d188b753a1bee50451d7",
+    "tags_e3.csv": "f214f10e95db992368f7401aacbbfd001b06d47283c54bec2b3ecf07b8ef2537"
+  },
+  "generated_by": "sync_tags.py"
+}

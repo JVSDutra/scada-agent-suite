@@ -1,0 +1,17 @@
+# Mesclar em ~/.codex/config.toml (nunca sobrescrever o arquivo inteiro)
+# Para E3DataAccess COM ao vivo, troque .venv64 por .venv32 (Python 32-bit).
+
+[mcp_servers.e3_live]
+command = "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/.venv64/Scripts/python.exe"
+args = ["C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/Software/mcp/e3_live_mcp.py"]
+
+[mcp_servers.e3_live.env]
+E3_MCP_PROFILE = "offline"
+E3_MCP_ENABLE_WRITE = "0"
+
+[mcp_servers.control_expert]
+command = "uvx"
+args = ["--from", "control-expert-mcp==0.9.1", "control-expert-mcp"]
+
+[mcp_servers.control_expert.env]
+CE_MCP_ENABLE_ONLINE = "0"

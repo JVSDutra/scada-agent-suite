@@ -1,0 +1,31 @@
+{
+  "context": {
+    "fileName": [
+      "AGENTS.md",
+      "QWEN.md"
+    ]
+  },
+  "mcpServers": {
+    "e3-live": {
+      "command": "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/.venv64/Scripts/python.exe",
+      "args": [
+        "C:/Users/joaov/Agentes/MilpaTec/repos/draft-scada-agent-suite/Software/mcp/e3_live_mcp.py"
+      ],
+      "env": {
+        "E3_MCP_PROFILE": "offline",
+        "E3_MCP_ENABLE_WRITE": "0"
+      }
+    },
+    "control-expert": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "control-expert-mcp==0.9.1",
+        "control-expert-mcp"
+      ],
+      "env": {
+        "CE_MCP_ENABLE_ONLINE": "0"
+      }
+    }
+  }
+}

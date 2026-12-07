@@ -1,0 +1,16 @@
+Path,Type,Group,Direction,Unit,Scale,Description
+Bomba01.CmdLigar,BOOL,bomba01,RW,,1.0,Comando de partida da Bomba 01 (pulso/estado)
+Bomba01.CmdParar,BOOL,bomba01,RW,,1.0,Comando de parada prioritaria da Bomba 01
+Bomba01.CmdReset,BOOL,bomba01,RW,,1.0,Reset explicito de falha (sem religamento automatico)
+Bomba01.EstadoCodigo,INT,bomba01,R,,1.0,"0=Parada, 1=Partindo, 2=Em Marcha, 3=Falha"
+Bomba01.FalhaRetorno,BOOL,bomba01,R,,1.0,Falha travada por divergencia comando vs retorno
+Bomba01.Ligada,BOOL,bomba01,R,,1.0,Saida de acionamento da Bomba 01
+Bomba01.PermissivoNivel,BOOL,bomba01,R,,1.0,Permissivo de nivel minimo no tanque de succao
+Bomba01.RetornoMarcha,BOOL,bomba01,R,,1.0,Confirmacao fisica de marcha (contator/fluxostato)
+Tanque01.AlarmeWord,INT,tanque01,R,,1.0,"Bitmask de alarmes: bit0=HH, bit1=H, bit2=L, bit3=LL"
+Tanque01.Ki,REAL,tanque01,RW,1/s,1.0,Ganho integral do PID
+Tanque01.Kp,REAL,tanque01,RW,,1.0,Ganho proporcional do PID
+Tanque01.ModoAuto,BOOL,tanque01,RW,,1.0,"TRUE=Automatico (PID), FALSE=Manual"
+Tanque01.NivelPV,REAL,tanque01,R,%,1.0,Variavel de processo - Nivel do Tanque 01 (0-100%)
+Tanque01.NivelSP,REAL,tanque01,RW,%,1.0,Setpoint de nivel do Tanque 01 (0-100%)
+Tanque01.ValvulaMV,REAL,tanque01,RW,%,1.0,Saida manipulada da valvula de controle (0-100%)
