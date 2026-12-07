@@ -1,0 +1,11 @@
+{
+  "CmdLigar_M0": true,
+  "CmdParar_M1": false,
+  "Permissivo_M2": true,
+  "Retorno_M3": true,
+  "Ligada_M4": true,
+  "Falha_M5": false,
+  "Reset_M6": false,
+  "EstadoCodigo_MW0": 2,
+  "pytest_ce_sim_exit": 0
+}

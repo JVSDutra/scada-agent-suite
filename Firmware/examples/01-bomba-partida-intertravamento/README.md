@@ -73,3 +73,4 @@ verificados no CE; os testes em memória não os comprovam.
 
 ![Projeto bomba_v162_ok no EcoStruxure Control Expert V16.2](evidencias/ce_v162_ide.png)
 *Figura 2 — Projeto `bomba_v162_ok` (Modicon M340, compilado com 0 erros e 0 avisos) aberto no EcoStruxure Control Expert Classic V16.2 (Trial).*
+- **Execução ao vivo no Simulador PLC real do Control Expert V16.2 (`127.0.0.1:502`):** [evidencias/ce_v162_sim_run.json](evidencias/ce_v162_sim_run.json) — `pytest --ce-sim` passou **5/5 em 20.05s**, deixando `Bomba01_Ligada (%M4) = true` e `Bomba01_EstadoCodigo (%MW0) = 2` (Em Marcha) ao vivo.
