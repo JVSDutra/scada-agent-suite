@@ -1,0 +1,41 @@
+{
+  "control_expert_version": "16.2",
+  "project": {
+    "name": "Project",
+    "comment": "",
+    "file": "C:\\Users\\Public\\Documents\\Schneider Electric\\Control Expert 16.2\\Project.STU",
+    "modified": true,
+    "build_state": "not_built",
+    "cpu": {
+      "family": "Micro Basic",
+      "part_number": "BMX P34 2020",
+      "version": "02.70"
+    }
+  },
+  "xdd_validate": {
+    "ok": false,
+    "error": "validate_xml() got an unexpected keyword argument 'kind'"
+  },
+  "build": {
+    "build_state": "built_ok",
+    "output": "Analyzing...\nProject settings disabled : \tMaintain output links on disabled EF (EN=0)\n{TanqueAlarmeCheck : [MAST]}\t: \t0 error(s), 0 warning(s)\nGenerating...\nLinking...\nProcess succeeded  : 0 Error(s) , 0 Warning(s)",
+    "diagnostics_output": "Analyzing...\nProject settings disabled : \tMaintain output links on disabled EF (EN=0)\n{TanqueAlarmeCheck : [MAST]}\t: \t0 error(s), 0 warning(s)\nGenerating...\nLinking...\nProcess succeeded  : 0 Error(s) , 0 Warning(s)",
+    "diagnostics": [],
+    "diagnostics_summary": {
+      "process_status": "succeeded",
+      "errors": 0,
+      "warnings": 0,
+      "message": "Process succeeded  : 0 Error(s) , 0 Warning(s)"
+    },
+    "diagnostics_available": true,
+    "diagnostics_capture": {
+      "operation": "build",
+      "source_tab": "Build",
+      "freshness": "changed",
+      "scope": "snapshot",
+      "attribution": "unverified",
+      "read_errors": [],
+      "note": "Observed output changes do not prove operation attribution. An empty diagnostics list does not establish a clean build; check build_state, error, availability and freshness."
+    }
+  }
+}
