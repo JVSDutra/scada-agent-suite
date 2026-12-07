@@ -80,3 +80,9 @@ verificados no CE; os testes em memória não os comprovam.
 
 ![Planilha bomba_ciclo_operacao.csv](evidencias/bomba_tabela_simulacao.png)
 *Figura 4 — Planilha visualizada com todas as fases testadas (Repouso, Partida, Em Marcha, Parada Prioritária, Timeout de Falha 3s e Reset sem religamento).*
+
+![Seção ST BombaControl e Build 0 Erros no Control Expert V16.2](evidencias/ce_v162_st_build.png)
+*Figura 5 — Control Expert Classic V16.2 exibindo Project Browser, código ST `BombaControl : [MAST]` e `Process succeeded : 0 Error(s) , 0 Warning(s)` antes de entrar em RUN.*
+
+![Data Editor e Simulador em RUN no Control Expert V16.2](evidencias/ce_v162_data_editor_run.png)
+*Figura 6 — Control Expert Classic V16.2 em estado `RUN` conectado ao Simulador (`TCPIP:127.0.0.1 | EQUAL | RUN | BUILT`) com o `Data Editor` aberto mostrando as variáveis `EBOOL`/`INT` (`%M0`..`%M6`, `%MW0`).*
