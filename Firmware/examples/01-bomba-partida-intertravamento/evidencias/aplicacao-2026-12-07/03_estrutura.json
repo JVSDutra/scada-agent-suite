@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "name": "MAST",
+      "periodicity_ms": 1,
+      "watchdog_ms": 250,
+      "sections": [
+        {
+          "name": "BombaControl",
+          "language": "ST"
+        }
+      ],
+      "sr_count": 0
+    }
+  ],
+  "io_events": 0,
+  "timer_events": 0,
+  "fct_modules": 0
+}

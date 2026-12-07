@@ -64,6 +64,36 @@ verificados no CE; os testes em memória não os comprovam.
 
 ## Evidências de Execução
 
+### Aplicação por função em 07/12/2026
+
+A cópia foi compilada, transferida e colocada em RUN no CE 16.2, com
+`pc_equals_plc=true` e MAST periódica de 100 ms. O
+[pytest ao vivo](evidencias/aplicacao-2026-12-07/pytest_ce_sim_apos_modal.txt)
+passou **5/5 em 26,57 s**. Uma execução anterior durante a abertura da GUI
+falhou em dois cenários de temporização; o registro foi preservado em
+`pytest_ce_sim.txt`, sem atribuir precisão temporal ao simulador Windows.
+
+O [roteiro real](registrar_aplicacao_ce.py) verificou 15 fases, escrevendo
+somente as entradas sintéticas da allowlist e lendo as saídas do programa.
+[CSV](evidencias/aplicacao-2026-12-07/bomba_fases_reais.csv) e
+[JSON](evidencias/aplicacao-2026-12-07/bomba_fases_reais.json) contêm os valores
+lidos e o tempo real de cada fase. A bomba ficou parada ao terminar.
+
+![Marcha no CE](evidencias/aplicacao-2026-12-07/32_em_marcha.png)
+![Falha travada no CE](evidencias/aplicacao-2026-12-07/40_timeout_falha_travada.png)
+
+Os demais prints de partida, parada prioritária, permissivo, nova borda,
+retorno tardio e reset estão em `evidencias/aplicacao-2026-12-07/`.
+Os prints foram recortados para mostrar a janela CE; os valores não foram
+alterados. Para repetir em outra pasta, com a seção em RUN no simulador:
+
+```powershell
+python Firmware/examples/01-bomba-partida-intertravamento/registrar_aplicacao_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
+```
+
+O flag opcional `--captura-ps1` captura a área de trabalho e exige revisão
+dos PNGs antes de compartilhamento. O ensaio não faz build, download nem RUN.
+
 - **Suíte `pytest` (modo comportamental `pymodbus`):** **5/5 testes passaram** (`test_parada_prioritaria`, `test_permissivo_e_nova_borda`, `test_falha_travada_reset_sem_religamento`, `test_perda_retorno_em_marcha`, `test_retorno_antes_timeout`).
 - **Planilha de simulação:** [evidencias/bomba_ciclo_operacao.csv](evidencias/bomba_ciclo_operacao.csv)
 

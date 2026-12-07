@@ -1,0 +1,22 @@
+{
+  "build_state": "built_ok",
+  "output": "Analyzing...\n{Controle <DFB> : [TANQUE_PID]}\t: \t0 error(s), 0 warning(s)\nProject settings disabled : \tMaintain output links on disabled EF (EN=0)\n{BombaControl : [MAST]}\t: \t0 error(s), 0 warning(s)\n{TanqueControl : [MAST]}\t: \t0 error(s), 0 warning(s)\nGenerating...\nLinking...\nProcess succeeded  : 0 Error(s) , 0 Warning(s)",
+  "diagnostics_output": "Analyzing...\n{Controle <DFB> : [TANQUE_PID]}\t: \t0 error(s), 0 warning(s)\nProject settings disabled : \tMaintain output links on disabled EF (EN=0)\n{BombaControl : [MAST]}\t: \t0 error(s), 0 warning(s)\n{TanqueControl : [MAST]}\t: \t0 error(s), 0 warning(s)\nGenerating...\nLinking...\nProcess succeeded  : 0 Error(s) , 0 Warning(s)",
+  "diagnostics": [],
+  "diagnostics_summary": {
+    "process_status": "succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "message": "Process succeeded  : 0 Error(s) , 0 Warning(s)"
+  },
+  "diagnostics_available": true,
+  "diagnostics_capture": {
+    "operation": "build",
+    "source_tab": "Build",
+    "freshness": "unchanged",
+    "scope": "snapshot",
+    "attribution": "unverified",
+    "read_errors": [],
+    "note": "Observed output changes do not prove operation attribution. An empty diagnostics list does not establish a clean build; check build_state, error, availability and freshness."
+  }
+}

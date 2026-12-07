@@ -1,0 +1,16 @@
+fase,segundos,CmdLigar,CmdParar,PermissivoNivel,RetornoMarcha,Ligada,FalhaRetorno,CmdReset,EstadoCodigo
+30_reposo,1.25,0,0,1,0,0,0,0,0
+31_partindo,2.84,1,0,1,0,1,0,0,1
+32_em_marcha,4.47,1,0,1,1,1,0,0,2
+33_parada_prioritaria,5.97,1,1,1,1,0,0,0,0
+34_start_mantido_nao_religa,7.48,1,0,1,1,0,0,0,0
+35_permissivo_ausente,9.17,0,0,0,1,0,0,0,0
+36_partida_rejeitada,10.78,1,0,0,1,0,0,0,0
+37_permissivo_retorna_nao_religa,12.28,1,0,1,1,0,0,0,0
+38_nova_borda,13.98,1,0,1,1,1,0,0,2
+39_perda_retorno,15.58,1,0,1,0,1,0,0,1
+40_timeout_falha_travada,19.95,1,0,1,0,0,1,0,3
+41_retorno_tardio_nao_limpa,21.48,1,0,1,1,0,1,0,3
+42_reset_recusado,23.08,1,0,1,1,0,1,1,3
+43_reset_sem_religamento,25.19,0,0,1,0,0,0,1,0
+44_parada_final,26.69,0,1,1,0,0,0,0,0

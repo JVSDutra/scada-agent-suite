@@ -1,56 +1,65 @@
-' =====================================================================
-' XcBomba_scripts.vbs - Exportacao de Scripts (E3Studio)
-' Exemplo 01 - Bomba 01: partida, intertravamento e falha
-' Tags canonicas: Software/sync/tags_canonical.yaml (grupo bomba01)
-' Encoding: CP1252 (convenicao do .gitattributes do scada-agent-suite)
-' =====================================================================
-Option Explicit
-
-Public Function EstadoDescricao(ByVal estadoCodigo)
-    Select Case estadoCodigo
-        Case 0
-            EstadoDescricao = "Parada"
-        Case 1
-            EstadoDescricao = "Partindo"
-        Case 2
-            EstadoDescricao = "Em Marcha"
-        Case 3
-            EstadoDescricao = "Falha"
-        Case Else
-            EstadoDescricao = "Desconhecido"
-    End Select
-End Function
-
-Public Function PermissivoOk()
-    ' Bomba01.PermissivoNivel (%M2): permissivo de nivel minimo
-    PermissivoOk = True
-End Function
-
-Public Sub ProcessarComandoLigar()
-    If Not PermissivoOk() Then
-        ' Rejeicao do CLP: permissivo de nivel abaixo do minimo
-        ProcessarRejeicao "Permissivo de nivel insatisfeito"
-        Exit Sub
-    End If
-    ' Comando de partida registrado: Bomba01.CmdLigar (%M0)
-End Sub
-
-Public Sub ProcessarComandoParar()
-    ' Comando de parada priorizada: Bomba01.CmdParar (%M1)
-End Sub
-
-Public Sub ProcessarRetornoMarcha(ByVal retorno)
-    ' Retorno de marcha (contator/fluxostato): Bomba01.RetornoMarcha (%M3)
-End Sub
-
-Public Sub ProcessarQualidadeRuim(ByVal falhaRetorno)
-    ' Falha de retorno (divergencia comando vs retorno): Bomba01.FalhaRetorno (%M5)
-End Sub
-
-Public Sub ProcessarReset()
-    ' Reset explicito de falha: Bomba01.CmdReset (%M6)
-End Sub
-
-Public Sub ProcessarRejeicao(ByVal motivo)
-    ' Rejeicao registrada: CLP nao autorizou a partida (permissivo)
+' Evento KeyDown de Bomba01_Aplicacao: demonstracao local, sem escrita no CLP.
+' Rejeicao por permissivo, Qualidade, Retorno, CmdLigar, CmdParar e reset.
+Sub Bomba01_Aplicacao_KeyDown(KeyCode, Shift)
+Dim estado, permissivo, retorno, qualidade, falha, mensagem
+estado = CStr(Screen.Item("Estado").Value)
+permissivo = CInt(Screen.Item("Permissivo").Value)
+retorno = CInt(Screen.Item("Retorno").Value)
+qualidade = CInt(Screen.Item("Qualidade").Value)
+falha = CInt(Screen.Item("Falha").Value)
+mensagem = ""
+Select Case KeyCode
+ Case 76
+  If qualidade <> 192 Then
+   mensagem = "REJEITADO: qualidade ruim; comando bloqueado"
+  ElseIf permissivo = 0 Then
+   mensagem = "REJEICAO: permissivo de nivel ausente"
+  ElseIf falha = 1 Then
+   mensagem = "REJEITADO: falha travada; reset necessario"
+  Else
+   estado = "PARTINDO"
+   If retorno = 1 Then estado = "EM MARCHA"
+   mensagem = "CmdLigar aceito (simulacao local)"
+  End If
+ Case 80
+  estado = "PARADA"
+  mensagem = "CmdParar prioritario aplicado"
+ Case 78
+  permissivo = 1 - permissivo
+  If permissivo = 0 Then estado = "PARADA"
+  mensagem = "Permissivo alterado; retorno da permissao nao religa"
+ Case 77
+  retorno = 1 - retorno
+  If estado = "PARTINDO" And retorno = 1 Then estado = "EM MARCHA"
+  mensagem = "RetornoMarcha sintetico alterado"
+ Case 70
+  falha = 1
+  retorno = 0
+  estado = "FALHA"
+  mensagem = "FalhaRetorno injetada; temporizacao de 3 s validada no CE"
+ Case 82
+  If retorno = 0 Then
+   falha = 0
+   estado = "PARADA"
+   mensagem = "RESET aceito sem religamento automatico"
+  Else
+   mensagem = "RESET recusado: retorno ainda ligado"
+  End If
+ Case 81
+  If qualidade = 192 Then
+   qualidade = 0
+  Else
+   qualidade = 192
+  End If
+  mensagem = "Qualidade OPC sintetica alternada: 192 boa / 0 ruim"
+End Select
+Screen.Item("Estado").Value = estado
+Screen.Item("Permissivo").Value = permissivo
+Screen.Item("Retorno").Value = retorno
+Screen.Item("Qualidade").Value = qualidade
+Screen.Item("Falha").Value = falha
+Screen.Item("Mensagem").Value = mensagem
+Screen.Item("Estado").TextColor = RGB(0,100,150)
+If estado = "EM MARCHA" Then Screen.Item("Estado").TextColor = RGB(0,130,50)
+If falha = 1 Or qualidade <> 192 Then Screen.Item("Estado").TextColor = RGB(190,30,30)
 End Sub

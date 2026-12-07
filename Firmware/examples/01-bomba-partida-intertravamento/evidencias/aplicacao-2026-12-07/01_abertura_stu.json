@@ -1,0 +1,15 @@
+{
+  "opened": "C:\\Users\\joaov\\AppData\\Local\\Temp\\scada-aplicacao-2026-12-07\\bomba_aplicacao.stu",
+  "project": {
+    "name": "Project",
+    "comment": "",
+    "file": "C:\\Users\\Public\\Documents\\Schneider Electric\\Control Expert 16.2\\bomba_aplicacao.STU",
+    "modified": false,
+    "build_state": "built_ok",
+    "cpu": {
+      "family": "Micro Basic",
+      "part_number": "BMX P34 2020",
+      "version": "02.70"
+    }
+  }
+}

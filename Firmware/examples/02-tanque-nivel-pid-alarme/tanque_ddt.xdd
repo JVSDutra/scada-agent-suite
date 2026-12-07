@@ -1,23 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- RASCUNHO A VALIDAR EM BANCADA: estrutura XDD de referencia.
-     Nao foi exportado pelo CE; validar cabecalho/schema na versao instalada,
-     importar em copia offline, compilar e reexportar antes de homologar.
-     Nao mapear este DDT sobre %MW100: o mapa canonico usa REALs separados. -->
-<DDTExchangeFile>
-  <fileHeader company="MilpaTec" product="Control Expert" dateTime="2026-12-06T00:00:00" content="Data types source file" DTDVersion="41"/>
-  <contentHeader name="Tanque01" version="0.1" dateTime="2026-12-06T00:00:00"/>
-  <dataBlock>
-    <DDTSource DDTName="T_TanqueEstado" version="0.1" dateTime="2026-12-06T00:00:00">
-      <comment>RASCUNHO A VALIDAR EM BANCADA; copia de estado nao localizada</comment>
-      <structure>
-        <variables name="ModoAuto" typeName="BOOL"/>
-        <variables name="NivelPV" typeName="REAL"/>
-        <variables name="NivelSP" typeName="REAL"/>
-        <variables name="ValvulaMV" typeName="REAL"/>
-        <variables name="Kp" typeName="REAL"/>
-        <variables name="Ki" typeName="REAL"/>
-        <variables name="AlarmeWord" typeName="INT"/>
-      </structure>
-    </DDTSource>
-  </dataBlock>
-</DDTExchangeFile>
+<?xml version='1.0' encoding='UTF-8'?>
+<DDTExchangeFile><fileHeader company="Schneider Automation" product="Control Expert V16.2 - 250430" dateTime="date_and_time#2026-12-7-1:55:17" content="Project source file" DTDVersion="41"/>
+	<contentHeader name="Project" version="0.0.1" dateTime="date_and_time#2026-12-7-1:53:12"/>
+	<DDTSource DDTName="T_TanqueEstado" version="0.01" dateTime="2026-12-06T00:00:00">
+		<comment>RASCUNHO A VALIDAR EM BANCADA; copia de estado nao localizada</comment>
+		<attribute name="TypeSignatureCheckSumString" value="E31D"/>
+		<structure>
+			<variables name="ModoAuto" typeName="BOOL"/>
+			<variables name="NivelPV" typeName="REAL"/>
+			<variables name="NivelSP" typeName="REAL"/>
+			<variables name="ValvulaMV" typeName="REAL"/>
+			<variables name="Kp" typeName="REAL"/>
+			<variables name="Ki" typeName="REAL"/>
+			<variables name="AlarmeWord" typeName="INT"/>
+		</structure>
+	</DDTSource>
+	</DDTExchangeFile>

@@ -1,0 +1,666 @@
+{
+  "data": "07/12/2026",
+  "agente": "Codex gpt-6.1-sol medium",
+  "alvo_ce": "127.0.0.1:502",
+  "E3": "Demo local, sem escrita no CLP",
+  "arquivos": [
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/01_abertura.json",
+      "bytes": 157,
+      "sha256": "a064aa1a5635b42ee71bfb5fddea95bac0f454854795f32adf76064a4217cdd2"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/01_abertura_stu.json",
+      "bytes": 453,
+      "sha256": "345b3d7fd48347319af5308d14a252868c5c199fa60bc7f0778854c3d27ca9e4"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/02_build.json",
+      "bytes": 1236,
+      "sha256": "c3c202f723a4a276381fa04893b3345984bf55f564dcec39f1222b95c6bf61a7"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/03_estrutura.json",
+      "bytes": 314,
+      "sha256": "f87f54a0801b22f236661c7d4e37c6a19d1c2161c673991733e4994d7f3279fa"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/04_acesso_simulador.json",
+      "bytes": 314,
+      "sha256": "ff294b18ecb6df0602365dc5db6f85e6e74b32bd78c58b84f466983d10613866"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/05_alvo_simulador.json",
+      "bytes": 68,
+      "sha256": "7fad71b85fbbea27680e8d61673bafa662a48d1f197098926d8d9d4d232d363e"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/06_conexao.json",
+      "bytes": 121,
+      "sha256": "0427c1a5474ef35e3f67037790905bee765bebd151bdcfba58ae5c6a6d7c1d09"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/07_estado.json",
+      "bytes": 121,
+      "sha256": "0427c1a5474ef35e3f67037790905bee765bebd151bdcfba58ae5c6a6d7c1d09"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/08_stop_simulador.json",
+      "bytes": 144,
+      "sha256": "5d7aba611a2bb83b866bef93e6bc3322d142d2b05426f16e4b7ff5d9663970a8"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/09_transferencia.json",
+      "bytes": 169,
+      "sha256": "168cdb732de547459d62016beb46e058921ab2c8dff6298ae5945966f46b8a5d"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/10_run.json",
+      "bytes": 142,
+      "sha256": "fb797a9384d475d22a4dee51f9ee48de775182b3ef9bb84b1dd15e0181f2a774"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/11_tabela.json",
+      "bytes": 149,
+      "sha256": "4849116743d6708ec1a2c481dafa6f76b398d40017aab3cfd51b2a11b19bd800"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/12_build_alvo_simulador.json",
+      "bytes": 1135,
+      "sha256": "1d92418aa77baef8dbf620a0b63af0c19a0fa7293ac9e57cd1e48486f8783e0e"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/13_upload_simulador.json",
+      "bytes": 110,
+      "sha256": "4eb0d64fe2a98aef51509e9dae5c71f60075dabd05d5c1f8cbc35d679cf965cc"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/14_upload_sem_projeto.json",
+      "bytes": 95,
+      "sha256": "510cfed6cc8c3399e3ca2b368f680e6055a43d463eed1533fb08c74fc27a1166"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/15_abertura_archive.json",
+      "bytes": 157,
+      "sha256": "a064aa1a5635b42ee71bfb5fddea95bac0f454854795f32adf76064a4217cdd2"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/16_selecao_build_simulador.json",
+      "bytes": 357,
+      "sha256": "c3f05b4d0f0cf84d5d3281a32fa3bc3e156311453945a9e275105596bbb45850"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/17_novo_projeto_isolado.json",
+      "bytes": 361,
+      "sha256": "af6f36b7d8e9a0e3f81b707c80f8067684c7644f383f41e0e766fb00a306c85c"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/18_bomba_periodica_import.json",
+      "bytes": 363,
+      "sha256": "f661a6e7e39db213c2df37226a191d3f95ce3cb4f7402b5a323d9bdcdea2c04d"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/19_simulation_target.json",
+      "bytes": 44,
+      "sha256": "3bb9b2dd30d1ff5059448e7d4e680c2fd2af7cbb258a8821344066f3282c25cf"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/20_build_simulacao_periodico.json",
+      "bytes": 1133,
+      "sha256": "f7a228d192ad1b303c63d6fd4bb0c5359f54cf04aa3b9fc34bb2fb469a091fa1"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/21_conexao_simulador.json",
+      "bytes": 71,
+      "sha256": "8c9bd796c4cc082fb2dd41c88600d35dd57178d10e1ac612d635440b963303c9"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/22_salvar_simulacao.json",
+      "bytes": 107,
+      "sha256": "6867cd4b40e4755225daf216229bcccfe426c549d9a6e4008c635e5fa0d0f51b"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/23_conexao_apos_salvar.json",
+      "bytes": 71,
+      "sha256": "8c9bd796c4cc082fb2dd41c88600d35dd57178d10e1ac612d635440b963303c9"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/24_reiniciar_simulador_stop.json",
+      "bytes": 30,
+      "sha256": "7b2d241096b42eb0c757b637542704686cc6f6450226ea07226e7da9d4b246bb"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/25_reiniciar_simulador_start.json",
+      "bytes": 151,
+      "sha256": "c3e18f2ac6a79d586108ee659905862fe103abbebe9f7a47439481009f7b7fe0"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/26_conexao_simulador_reiniciado.json",
+      "bytes": 125,
+      "sha256": "7507484167351156cc2c4d00347597138ca001ebc0c80ef95e9db2c8a1693a54"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/27_download_simulador.json",
+      "bytes": 148,
+      "sha256": "ea19228cdf4dfbfd73212aa64caf65613cc4976d9ac9c8df0764ab39467261cf"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/28_run_confirmado.json",
+      "bytes": 137,
+      "sha256": "6805eedd1f94e29184f7f93a9cbdac3e0a8757b619ba29406aca80a2867fc4da"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/29_animacao_real.json",
+      "bytes": 144,
+      "sha256": "672f36730ea8589ae4e16340ed64c3a4b69c868b8a70d6f6511445e404d307c8"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/30_reposo.png",
+      "bytes": 37158,
+      "sha256": "06b1a37e6ab9c0d30b020c706ce299060bb595bf3e92a48ae1db89ecb93f1425"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/31_partindo.png",
+      "bytes": 37023,
+      "sha256": "766ab3bcd7f4a2058ffa5fdbb27129f6eeb93047333e2d2a6a419ec49ab14d3b"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/32_em_marcha.png",
+      "bytes": 37029,
+      "sha256": "649c155fca41f981da3b420e6df4ca90a0daeb26808d499c97c7b736db7ada58"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/33_parada_prioritaria.png",
+      "bytes": 36958,
+      "sha256": "3b0cff17c45623114554226757e80dc9e8fc4718a4527a3db976862a2ee13deb"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/34_start_mantido_nao_religa.png",
+      "bytes": 37049,
+      "sha256": "72c8fa14158d8d71925789b69b791583d530c7b16e5d926509e5ac741b9a5fc4"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/35_permissivo_ausente.png",
+      "bytes": 37164,
+      "sha256": "aa52f5bf14078270c21ab63a2e3c0ce521a1181e88a1f1ad99fcdd05f7522c40"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/36_partida_rejeitada.png",
+      "bytes": 37140,
+      "sha256": "4516a8b1ad9072a865b0446a4294ba674a0e73ad5e5d24b379334c6e095aa599"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/37_permissivo_retorna_nao_religa.png",
+      "bytes": 37049,
+      "sha256": "72c8fa14158d8d71925789b69b791583d530c7b16e5d926509e5ac741b9a5fc4"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/38_nova_borda.png",
+      "bytes": 37029,
+      "sha256": "649c155fca41f981da3b420e6df4ca90a0daeb26808d499c97c7b736db7ada58"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/39_perda_retorno.png",
+      "bytes": 37023,
+      "sha256": "766ab3bcd7f4a2058ffa5fdbb27129f6eeb93047333e2d2a6a419ec49ab14d3b"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/40_timeout_falha_travada.png",
+      "bytes": 37106,
+      "sha256": "73aba5b6791b9ae3ef8a19b44b57ac48aeb55606f8c15c9063ded8905df61d65"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/41_retorno_tardio_nao_limpa.png",
+      "bytes": 37021,
+      "sha256": "136bab502401ab5ff95fd90c03239782b067cb89cb38f0fd6afab45825a19b07"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/42_reset_recusado.png",
+      "bytes": 36930,
+      "sha256": "5dc4e354ffba9d49cc07bd61a09c103d527b0028cccc14b3ae388b0f2350e887"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/43_reset_sem_religamento.png",
+      "bytes": 37068,
+      "sha256": "5725cc759cb0e7987268630e9ea9026a6f4e26d749b5b02013ce63ace81abb71"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/44_parada_final.png",
+      "bytes": 37067,
+      "sha256": "e9465e849074c4c3a80e4acc3bef189d1b4bba262c009e5f4cc7ff8c78bf3764"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/50_importacao_tanque_dfB.json",
+      "bytes": 381,
+      "sha256": "617089d2f2c24abf76a94c85d811e99a15f88834eceb032f9ca55f46b622c465"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/51_build_tanque_DFB_completo.json",
+      "bytes": 2466,
+      "sha256": "03cbb6d8190424d752bbc97b999e2e584a0e4069099bcd4846baa1fdcc715e58"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/52_importacao_DFB_pinos.json",
+      "bytes": 59,
+      "sha256": "70634b6bce159784ff14d6ec2a6c00176eb5fbe199614249e33d09d58a56b98d"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/53_build_DFB_pinos_corrigidos.json",
+      "bytes": 2466,
+      "sha256": "03cbb6d8190424d752bbc97b999e2e584a0e4069099bcd4846baa1fdcc715e58"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/54_DFB_reexportado.json",
+      "bytes": 4828,
+      "sha256": "5b1db300c1c676b3cb5eea7e969a62fe2d039c594e47d09216fee7cb237c3d7f"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/55_importacao_DFB_com_pinos.json",
+      "bytes": 381,
+      "sha256": "617089d2f2c24abf76a94c85d811e99a15f88834eceb032f9ca55f46b622c465"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/56_build_DFB_novo_projeto.json",
+      "bytes": 1371,
+      "sha256": "16555b9aea4bd411df3749059cd05001723b083bb14dc84a9804f5e346979dda"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/57_importacao_DDT.json",
+      "bytes": 56,
+      "sha256": "a1a6bba63a0535f50240b44cdf84c1953be9095082f8fb5069f245bb706e0e00"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/58_build_DFB_DDT.json",
+      "bytes": 1373,
+      "sha256": "d94349dfb265a08d23d2e57a93b25ff8fb9ed20209832cb9aa87549f2b3dc423"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/59_conexao_tanque.json",
+      "bytes": 121,
+      "sha256": "0427c1a5474ef35e3f67037790905bee765bebd151bdcfba58ae5c6a6d7c1d09"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/60_stop_antes_download_tanque.json",
+      "bytes": 144,
+      "sha256": "5d7aba611a2bb83b866bef93e6bc3322d142d2b05426f16e4b7ff5d9663970a8"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/61_download_bomba_tanque.json",
+      "bytes": 148,
+      "sha256": "ea19228cdf4dfbfd73212aa64caf65613cc4976d9ac9c8df0764ab39467261cf"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/62_RUN_bomba_tanque.json",
+      "bytes": 137,
+      "sha256": "6805eedd1f94e29184f7f93a9cbdac3e0a8757b619ba29406aca80a2867fc4da"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/63_DFB_validado_reexportado.json",
+      "bytes": 5538,
+      "sha256": "7f76e1faa3e7c85ae58d36f175fe15c3b9fc72711c4bcff46ed8f61d4ca7604a"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/64_tabela_tanque.json",
+      "bytes": 149,
+      "sha256": "bda0430b53d61ca2ef48bb962914d46e302b0afdedb1f1b4784d254e623e2363"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/65_estado_RUN_EQUAL_final.json",
+      "bytes": 116,
+      "sha256": "9f8c7188d4bb4560e4312e007a29ae9768cc6ccb3e3fe1f40dabb5e7fb0b60e0"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/bomba_fases_reais.csv",
+      "bytes": 732,
+      "sha256": "3225ec6e2177c12e8470a843d1397a2f82d2ce412106fde7d3acf59c76e62101"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/bomba_fases_reais.json",
+      "bytes": 3721,
+      "sha256": "2312a5139dd10fe1d128474fa9b533b4988674c6b50e8ccb94eff9bdf9cfd367"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/curva_ce_real.png",
+      "bytes": 28752,
+      "sha256": "ac11b14814a0702d931e7d372583d3d53fba306e86926aad2c8cdbab4d1b5658"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/pytest_ce_sim.txt",
+      "bytes": 1745,
+      "sha256": "d7682dc64a444a212df7ee40f593a5731f78c43bfdeb868ab7d99574931b02fd"
+    },
+    {
+      "arquivo": "Firmware/examples/01-bomba-partida-intertravamento/evidencias/aplicacao-2026-12-07/pytest_ce_sim_apos_modal.txt",
+      "bytes": 101,
+      "sha256": "ed52ff5ceb9bc842bbdee1619602fbdb5da3b9879a1a02cd9db89b135767df97"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/50_importacao_tanque_dfB.json",
+      "bytes": 381,
+      "sha256": "617089d2f2c24abf76a94c85d811e99a15f88834eceb032f9ca55f46b622c465"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/51_build_tanque_DFB_completo.json",
+      "bytes": 2466,
+      "sha256": "03cbb6d8190424d752bbc97b999e2e584a0e4069099bcd4846baa1fdcc715e58"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/52_importacao_DFB_pinos.json",
+      "bytes": 59,
+      "sha256": "70634b6bce159784ff14d6ec2a6c00176eb5fbe199614249e33d09d58a56b98d"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/53_build_DFB_pinos_corrigidos.json",
+      "bytes": 2466,
+      "sha256": "03cbb6d8190424d752bbc97b999e2e584a0e4069099bcd4846baa1fdcc715e58"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/54_DFB_reexportado.json",
+      "bytes": 4828,
+      "sha256": "5b1db300c1c676b3cb5eea7e969a62fe2d039c594e47d09216fee7cb237c3d7f"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/55_importacao_DFB_com_pinos.json",
+      "bytes": 381,
+      "sha256": "617089d2f2c24abf76a94c85d811e99a15f88834eceb032f9ca55f46b622c465"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/56_build_DFB_novo_projeto.json",
+      "bytes": 1371,
+      "sha256": "16555b9aea4bd411df3749059cd05001723b083bb14dc84a9804f5e346979dda"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/57_importacao_DDT.json",
+      "bytes": 56,
+      "sha256": "a1a6bba63a0535f50240b44cdf84c1953be9095082f8fb5069f245bb706e0e00"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/58_build_DFB_DDT.json",
+      "bytes": 1373,
+      "sha256": "d94349dfb265a08d23d2e57a93b25ff8fb9ed20209832cb9aa87549f2b3dc423"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/59_conexao_tanque.json",
+      "bytes": 121,
+      "sha256": "0427c1a5474ef35e3f67037790905bee765bebd151bdcfba58ae5c6a6d7c1d09"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/60_manual_35.png",
+      "bytes": 35606,
+      "sha256": "92f94c327461ab3f61fdab67cfd37083c824c50321f39f4efd30c554b3ce87bc"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/60_stop_antes_download_tanque.json",
+      "bytes": 144,
+      "sha256": "5d7aba611a2bb83b866bef93e6bc3322d142d2b05426f16e4b7ff5d9663970a8"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/61_auto_sem_salto.png",
+      "bytes": 35588,
+      "sha256": "df5c76c1bf826a42712f49501faa317ce521f6bf16d677e87a1076d5c2927056"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/61_download_bomba_tanque.json",
+      "bytes": 148,
+      "sha256": "ea19228cdf4dfbfd73212aa64caf65613cc4976d9ac9c8df0764ab39467261cf"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/62_RUN_bomba_tanque.json",
+      "bytes": 137,
+      "sha256": "6805eedd1f94e29184f7f93a9cbdac3e0a8757b619ba29406aca80a2867fc4da"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/62_saturacao_superior.png",
+      "bytes": 35435,
+      "sha256": "69bd766ebc1d6ef7c889738b518e78dd3fbaa509390a56a9ad1a9cf27b9ef89b"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/63_DFB_validado_reexportado.json",
+      "bytes": 5538,
+      "sha256": "7f76e1faa3e7c85ae58d36f175fe15c3b9fc72711c4bcff46ed8f61d4ca7604a"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/63_saturacao_inferior.png",
+      "bytes": 35395,
+      "sha256": "95d95caa331b61ccc06863566dc231284bd8fc53fd060bbe418e457903aef107"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/64_alarme_pv_50.png",
+      "bytes": 35455,
+      "sha256": "f5c9e751d784d83b69486f30a00e91d8097cb46d2ca26e4197a05af68a9eb8b6"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/64_tabela_tanque.json",
+      "bytes": 149,
+      "sha256": "bda0430b53d61ca2ef48bb962914d46e302b0afdedb1f1b4784d254e623e2363"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/65_alarme_pv_90.png",
+      "bytes": 35558,
+      "sha256": "d5eb8807300af6f2333b5f48d2507dbbb91c7614ab024d3ebdd233bc3b368e0a"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/66_alarme_pv_89.png",
+      "bytes": 35629,
+      "sha256": "d7740bc0e01b05b81f9cbbe87c63749556faf236f78fce867667e588cd4a2675"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/67_alarme_pv_88.png",
+      "bytes": 35550,
+      "sha256": "4d6d5247a009c857bfb954b316ad56804da0d3aa51af1666972ca37dbf32e2ef"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/68_alarme_pv_79.png",
+      "bytes": 35606,
+      "sha256": "974eb6886508a969c9a611bfdc67e97e47fe0f2768a9632fc809f1252e0af8ac"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/69_alarme_pv_78.png",
+      "bytes": 35531,
+      "sha256": "27b2e13b23b35a20984b62d16c9c5d8df1fa77e061225e5ab3fed7b15fc64517"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/70_alarme_pv_10.png",
+      "bytes": 35466,
+      "sha256": "de2f07ecec0c24fb12119da323cd2b9b414b9fd39e7362518a8d668ab297e5c1"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/71_alarme_pv_11.png",
+      "bytes": 35447,
+      "sha256": "7ab253f78990ec3fc77365bc3233a7c198aca439d29c2f8acb09e177d23af6e1"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/72_alarme_pv_12.png",
+      "bytes": 35503,
+      "sha256": "0b97ceab5fccb15b727f2da4eec7d66fb9feff8ed9b91c270b7d8bbf2511f37b"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/73_alarme_pv_21.png",
+      "bytes": 35502,
+      "sha256": "7bc5a4874c69221e82c29f85665e9a3a9a1255defb320c3a7aba53eb49f01a1e"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/74_alarme_pv_22.png",
+      "bytes": 35452,
+      "sha256": "998168f1dc1aff68e63d2a9f51fb43d764a96d3e59f3217e4dbc6ed448b88716"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/75_pid_em_execucao_ce.png",
+      "bytes": 112120,
+      "sha256": "bed66cfc7704f8adb8aab76937b576180a199717faec3867dc932c5a5196dbc4"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/80_convergencia_pid_ce.png",
+      "bytes": 35949,
+      "sha256": "5b5b70dfa346efc76c43ee68b6f9108839fd1445a5677175fb3c4ca7fddbbd8a"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/81_manual_saida_zero.png",
+      "bytes": 35673,
+      "sha256": "034cd661644fdf7cf5d3c47f66e82b2b509cda58e565044e51558f13ee6935d5"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/82_recuperacao_superior.png",
+      "bytes": 35588,
+      "sha256": "df5c76c1bf826a42712f49501faa317ce521f6bf16d677e87a1076d5c2927056"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/83_recuperacao_inferior.png",
+      "bytes": 35528,
+      "sha256": "a0aa444b1c1eb0cdf11dac7bc1482f6c24d053c014ea693bbb92c0041df0f6e4"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/curva_pid_ce_real.png",
+      "bytes": 71805,
+      "sha256": "c455c1341dbe8e60c92b6b08432df872d06e0621cc419af49c8d1041f2396d0a"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/estado_final.json",
+      "bytes": 149,
+      "sha256": "ba8056e3f50f24d12b36f30b88d7c592c5faff4e4f5a9819b4ad4554e7e8a4d4"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/modelo_pid.png",
+      "bytes": 93899,
+      "sha256": "c04fda7c7ef75d1af7de31a93a45def968e7d6c74f0e9e4200e932171d1f1649"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/modelo_resposta_pid.csv",
+      "bytes": 114065,
+      "sha256": "dd134846da7ade4b882327a671582339d121e53b362302bcd81d26a3d5e77bdd"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/pytest_base_105.txt",
+      "bytes": 183,
+      "sha256": "c04059d86b8767969c6a111aaf0625590dbf2fc52a2ff605d54887b11e73cb57"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/pytest_modelo_7.txt",
+      "bytes": 100,
+      "sha256": "bc81c00351c8d21895c6ad2106db76e9025ad69da86656ff27389997c2ab97f8"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_amostras.csv",
+      "bytes": 15068,
+      "sha256": "cde95a1a75e7e57a02a10c923b8bdd72c0e1232ca23d2021e56a2bca213779ef"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_amostras.json",
+      "bytes": 42734,
+      "sha256": "eb02fb81ad0a8d9858cd2f578c51b0db0754b1e7971cbfcce6d8eaa91f8720fd"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_cenarios_amostras.csv",
+      "bytes": 764,
+      "sha256": "0d2f3839fc26b6236da63df5911a020b0a0096369ae3090cddf2c9daea59edab"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_cenarios_amostras.json",
+      "bytes": 2666,
+      "sha256": "546110cb9ce841778e69dcf07b06d18c5ab45451e480b3bf2ffcffbf769e5bca"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_cenarios_verificacoes.json",
+      "bytes": 1293,
+      "sha256": "5d03be709eab2494cb413c25bc6ecbd2e1c090a72dba3c442941bd9e7e34e56f"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_ce_verificacoes.json",
+      "bytes": 1344,
+      "sha256": "8764023bf90b33d6c0ea4aac715bfb84568e8bd4c3d3ba463938d49e5594860e"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_pid_importado.xdb",
+      "bytes": 4358,
+      "sha256": "727707a8d9a8c24e88c50187701d92a577a3e6b279a3bbaf095fed6871d9086a"
+    },
+    {
+      "arquivo": "Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/tanque_pid_reexportado.xdb",
+      "bytes": 4839,
+      "sha256": "231d131fea7c38624266c6d1ed70368639ebdcd52b30db24d4d38ba73da6098e"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/00_studio_script_compilado.png",
+      "bytes": 240361,
+      "sha256": "3ec6f975719ef652bef9fd666c4074bb6ff9a02676f6ae2e8b86a826c147951a"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/01_parada.png",
+      "bytes": 72336,
+      "sha256": "3c004db53d8967808a9338434222c520e575e7bdecf0b305ecbd6fe099fd44ef"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/02_partida.png",
+      "bytes": 74143,
+      "sha256": "6fbf71d1bb4efcbaba3cb1288d4cf006c65a8f8b1589714476cf59cad17cd3d3"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/03_retorno_marcha.png",
+      "bytes": 74429,
+      "sha256": "e3f2ad98b6ca0873ecb29dabc5f52dbc49978830b52907f026072d0c0e1f757b"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/04_parada_prioritaria.png",
+      "bytes": 73408,
+      "sha256": "40985a65e62453bc28cfc63fc137a79de56386f4413bb30056459adce788bb88"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/05_rejeicao_permissivo.png",
+      "bytes": 74639,
+      "sha256": "b784cc2c0d62be1a401ead1a4d68b13a9629dde038359eaadcff38668e2bc884"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/06_qualidade_ruim_bloqueio.png",
+      "bytes": 75601,
+      "sha256": "4d43b5a6270620fe9048fedeae21e7e57cf43356cbe3047cbcbfc31576d48c24"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/07_falha_retorno.png",
+      "bytes": 76737,
+      "sha256": "b7b313331019f4e35feccd4b2f403b8cffc449226a26d7dcc92f4adfa65ad30e"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/08_rejeicao_falha_travada.png",
+      "bytes": 74759,
+      "sha256": "d62440ddb658eaa84b1b31fdbffa6769437551751da0c10185ca63077a08ad5f"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/09_reset_sem_religamento.png",
+      "bytes": 74985,
+      "sha256": "0a53e5648392ea53954849abffb750f3d4ed121bc5190dc95614de626085e63a"
+    },
+    {
+      "arquivo": "Software/examples/01-elipse-e3-faceplate-bomba/evidencias/aplicacao-2026-12-07/10_reset_recusado_com_retorno.png",
+      "bytes": 74374,
+      "sha256": "471209a46c10914796d9eef351450413edfe708fe003036c3045c475eb5a4c34"
+    },
+    {
+      "arquivo": "Software/examples/02-elipse-e3-diagnostico-readonly/evidencias/aplicacao-2026-12-07/diagnostico_fixture_e_modbus.txt",
+      "bytes": 862,
+      "sha256": "7426048fb61ebcdb9ac26ae5b43db020c0588f8d5a382d8d45ba1e6c761cf3f5"
+    },
+    {
+      "arquivo": "Software/examples/02-elipse-e3-diagnostico-readonly/evidencias/aplicacao-2026-12-07/diagnostico_readonly.png",
+      "bytes": 96635,
+      "sha256": "f95588657b35f8d0c8821521adee8c1be0e8a2e9c08d258a42b38fb8e0c1a319"
+    }
+  ],
+  "videos_locais": [
+    {
+      "arquivo": "outputs/videos/aplicacao-2026-12-07/01_control_expert_pid.mp4",
+      "bytes": 898214,
+      "sha256": "fed9443a0873e00dce56e5b56470791d56f0e31831618da4024135a6487bde3c",
+      "duracao_segundos": 180,
+      "audio": false,
+      "git": "ignorado"
+    },
+    {
+      "arquivo": "outputs/videos/aplicacao-2026-12-07/02_elipse_e3_faceplate.mp4",
+      "bytes": 394276,
+      "sha256": "4f2c92b250b72ac3139acaeca256f7caa9c9e32d800cb0a5c384db81978fe7e2",
+      "duracao_segundos": 120,
+      "audio": false,
+      "git": "ignorado"
+    }
+  ]
+}

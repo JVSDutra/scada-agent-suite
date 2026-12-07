@@ -1,0 +1,7 @@
+{
+  "command": "stop",
+  "connected": true,
+  "connection_state": "connected_different",
+  "plc_state": "stop",
+  "pc_equals_plc": false
+}

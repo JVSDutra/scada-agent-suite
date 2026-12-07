@@ -1,0 +1,6 @@
+{
+  "connected": true,
+  "connection_state": "connected_equal",
+  "plc_state": "run",
+  "pc_equals_plc": true
+}

@@ -1,0 +1,38 @@
+..FF.                                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_falha_travada_reset_sem_religamento ___________________
+
+bomba_io = <sim_support.CESimulator object at 0x0000028EC328D8E0>
+
+    def test_falha_travada_reset_sem_religamento(bomba_io):
+        io = bomba_io
+        io.coil(0, True)
+        io.scan(35)
+>       assert io.coil(5) and not io.coil(4) and io.word(0) == 3
+E       assert (False)
+E        +  where False = coil(5)
+E        +    where coil = <sim_support.CESimulator object at 0x0000028EC328D8E0>.coil
+
+Firmware\examples\01-bomba-partida-intertravamento\test_bomba_sim.py:45: AssertionError
+________________________ test_perda_retorno_em_marcha _________________________
+
+bomba_io = <sim_support.CESimulator object at 0x0000028EC328E0C0>
+
+    def test_perda_retorno_em_marcha(bomba_io):
+        io = bomba_io
+        io.coil(3, True)
+        io.coil(0, True)
+        io.scan()
+        assert io.word(0) == 2
+        io.coil(3, False)
+        io.scan(35)
+>       assert io.coil(5) and not io.coil(4)
+E       assert (False)
+E        +  where False = coil(5)
+E        +    where coil = <sim_support.CESimulator object at 0x0000028EC328E0C0>.coil
+
+Firmware\examples\01-bomba-partida-intertravamento\test_bomba_sim.py:76: AssertionError
+=========================== short test summary info ===========================
+FAILED Firmware/examples/01-bomba-partida-intertravamento/test_bomba_sim.py::test_falha_travada_reset_sem_religamento
+FAILED Firmware/examples/01-bomba-partida-intertravamento/test_bomba_sim.py::test_perda_retorno_em_marcha
+2 failed, 3 passed in 39.68s

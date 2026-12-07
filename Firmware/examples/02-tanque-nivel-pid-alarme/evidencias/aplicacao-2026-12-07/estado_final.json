@@ -1,0 +1,7 @@
+{
+  "alvo": "127.0.0.1:502",
+  "Bomba01_CmdParar": true,
+  "Bomba01_Ligada": false,
+  "Tanque01_ModoAuto": false,
+  "Tanque01_ValvulaMV": 0.0
+}

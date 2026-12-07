@@ -1,0 +1,15 @@
+{
+  "opened": "C:\\Users\\joaov\\AppData\\Local\\Temp\\scada-aplicacao-2026-12-07\\bomba_periodica.xef",
+  "project": {
+    "name": "Project",
+    "comment": "",
+    "file": "",
+    "modified": true,
+    "build_state": "not_built",
+    "cpu": {
+      "family": "Micro Basic",
+      "part_number": "BMX P34 2020",
+      "version": "02.70"
+    }
+  }
+}

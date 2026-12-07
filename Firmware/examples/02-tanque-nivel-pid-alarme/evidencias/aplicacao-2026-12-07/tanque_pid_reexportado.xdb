@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<FBExchangeFile>
+	<fileHeader company="Schneider Automation" product="Control Expert V16.2 - 250430" dateTime="date_and_time#2026-12-7-1:55:17" content="Function Block source file" DTDVersion="41"></fileHeader>
+	<contentHeader name="Project" version="0.0.1" dateTime="date_and_time#2026-12-7-1:53:12"></contentHeader>
+	<FBSource nameOfFBType="TANQUE_PID" version="0.01" dateTime="dt#2026-12-07-01:51:54">
+		<attribute name="TypeCodeCheckSumString" value="80E5"></attribute>
+		<attribute name="TypeSignatureCheckSumString" value="3B98"></attribute>
+		<inputParameters>
+			<variables name="PV" typeName="REAL">
+				<attribute name="PositionPin" value="1"></attribute>
+			</variables>
+			<variables name="SP" typeName="REAL">
+				<attribute name="PositionPin" value="2"></attribute>
+			</variables>
+			<variables name="Auto" typeName="BOOL">
+				<attribute name="PositionPin" value="3"></attribute>
+			</variables>
+			<variables name="Manual" typeName="REAL">
+				<attribute name="PositionPin" value="4"></attribute>
+			</variables>
+			<variables name="Kp" typeName="REAL">
+				<attribute name="PositionPin" value="5"></attribute>
+				<variableInit value="2.0"></variableInit>
+			</variables>
+			<variables name="Ki" typeName="REAL">
+				<attribute name="PositionPin" value="6"></attribute>
+				<variableInit value="0.1"></variableInit>
+			</variables>
+			<variables name="Kd" typeName="REAL">
+				<attribute name="PositionPin" value="7"></attribute>
+				<variableInit value="0.0"></variableInit>
+			</variables>
+		</inputParameters>
+		<outputParameters>
+			<variables name="MV" typeName="REAL">
+				<attribute name="PositionPin" value="1"></attribute>
+				<variableInit value="0.0"></variableInit>
+			</variables>
+			<variables name="AlarmeWord" typeName="INT">
+				<attribute name="PositionPin" value="2"></attribute>
+				<variableInit value="0"></variableInit>
+			</variables>
+		</outputParameters>
+		<privateLocalVariables>
+			<variables name="Integral" typeName="REAL">
+				<variableInit value="0.0"></variableInit>
+			</variables>
+			<variables name="PVAnterior" typeName="REAL">
+				<variableInit value="0.0"></variableInit>
+			</variables>
+			<variables name="Inicializado" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+			<variables name="EraAuto" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+			<variables name="Erro" typeName="REAL"></variables>
+			<variables name="P" typeName="REAL"></variables>
+			<variables name="D" typeName="REAL"></variables>
+			<variables name="Incremento" typeName="REAL"></variables>
+			<variables name="Bruta" typeName="REAL"></variables>
+			<variables name="HH" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+			<variables name="H" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+			<variables name="L" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+			<variables name="LL" typeName="BOOL">
+				<variableInit value="FALSE"></variableInit>
+			</variables>
+		</privateLocalVariables>
+		<FBProgram name="Controle">
+			<STSource>Erro := LIMIT(0.0, SP, 100.0) - PV;
+P := MAX(0.0, Kp) * Erro;
+D := 0.0;
+IF Inicializado THEN
+    D := -MAX(0.0, Kd) * (PV - PVAnterior) / 0.1;
+END_IF;
+
+IF NOT Auto THEN
+    MV := LIMIT(0.0, Manual, 100.0);
+    Integral := MV - P - D;
+ELSIF NOT EraAuto THEN
+    (* Primeiro scan auto mantem a ultima MV, mesmo com SP novo. *)
+    Integral := MV - P - D;
+ELSE
+    Incremento := MAX(0.0, Kp) * MAX(0.0, Ki) * Erro * 0.1;
+    Bruta := P + Integral + D;
+    (* Integracao condicional: aceita apenas sentido que sai da saturacao. *)
+    IF ((Bruta &gt;= 0.0) AND (Bruta &lt;= 100.0))
+       OR ((Bruta &gt; 100.0) AND (Incremento &lt; 0.0))
+       OR ((Bruta &lt; 0.0) AND (Incremento &gt; 0.0)) THEN
+        Integral := Integral + Incremento;
+    END_IF;
+    MV := LIMIT(0.0, P + Integral + D, 100.0);
+END_IF;
+EraAuto := Auto;
+PVAnterior := PV;
+Inicializado := TRUE;
+
+(* Histerese de 2 pontos percentuais; alarmes independentes, nao travados. *)
+IF PV &gt;= 90.0 THEN HH := TRUE;
+ELSIF PV &lt;= 88.0 THEN HH := FALSE; END_IF;
+IF PV &gt;= 80.0 THEN H := TRUE;
+ELSIF PV &lt;= 78.0 THEN H := FALSE; END_IF;
+IF PV &lt;= 20.0 THEN L := TRUE;
+ELSIF PV &gt;= 22.0 THEN L := FALSE; END_IF;
+IF PV &lt;= 10.0 THEN LL := TRUE;
+ELSIF PV &gt;= 12.0 THEN LL := FALSE; END_IF;
+
+AlarmeWord := 0;
+IF HH THEN AlarmeWord := AlarmeWord + 1; END_IF;
+IF H THEN AlarmeWord := AlarmeWord + 2; END_IF;
+IF L THEN AlarmeWord := AlarmeWord + 4; END_IF;
+IF LL THEN AlarmeWord := AlarmeWord + 8; END_IF;
+</STSource>
+		</FBProgram>
+	</FBSource>
+</FBExchangeFile>

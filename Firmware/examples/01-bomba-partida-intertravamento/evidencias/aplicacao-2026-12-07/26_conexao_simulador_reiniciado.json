@@ -1,0 +1,6 @@
+{
+  "connected": true,
+  "connection_state": "connected_different",
+  "plc_state": "no_conf",
+  "pc_equals_plc": false
+}

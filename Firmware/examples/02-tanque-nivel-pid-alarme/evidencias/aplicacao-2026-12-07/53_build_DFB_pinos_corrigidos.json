@@ -1,0 +1,23 @@
+{
+  "build_state": "not_built",
+  "error": "Process failed : 9 Error(s) , 0 Warning(s) â€” ExceÃ§Ã£o. (HRESULT 0x80020009)",
+  "output": "Analyzing...\n{TANQUE_PID}\t: \tFor this subfield: PV the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: SP the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Auto the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Manual the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Kp the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Ki the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Kd the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: MV the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: AlarmeWord the pin position value must be > 0 and < 33\nProcess failed : 9 Error(s) , 0 Warning(s)",
+  "diagnostics_output": "Analyzing...\n{TANQUE_PID}\t: \tFor this subfield: PV the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: SP the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Auto the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Manual the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Kp the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Ki the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: Kd the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: MV the pin position value must be > 0 and < 33\n{TANQUE_PID}\t: \tFor this subfield: AlarmeWord the pin position value must be > 0 and < 33\nProcess failed : 9 Error(s) , 0 Warning(s)",
+  "diagnostics": [],
+  "diagnostics_summary": {
+    "process_status": "failed",
+    "errors": 9,
+    "warnings": 0,
+    "message": "Process failed : 9 Error(s) , 0 Warning(s)"
+  },
+  "diagnostics_available": true,
+  "diagnostics_capture": {
+    "operation": "build",
+    "source_tab": "Build",
+    "freshness": "changed",
+    "scope": "snapshot",
+    "attribution": "unverified",
+    "read_errors": [],
+    "note": "Observed output changes do not prove operation attribution. An empty diagnostics list does not establish a clean build; check build_state, error, availability and freshness."
+  }
+}

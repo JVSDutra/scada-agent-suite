@@ -1,0 +1,1 @@
+"Error executing tool select_simulator_build: Could not get project write access: Write access mode is already reserved by a Control Expert server running in interactive mode. â€” ExceÃ§Ã£o. (HRESULT 0x80020009). If Control Expert (or another automation client) has the project open in write mode, close it there first. Read-only tools still work."

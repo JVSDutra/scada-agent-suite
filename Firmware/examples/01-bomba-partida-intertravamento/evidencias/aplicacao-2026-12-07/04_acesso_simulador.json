@@ -1,0 +1,12 @@
+{
+  "online_tools_enabled": true,
+  "configured": true,
+  "preferred_protocol": "opc",
+  "default_test_ofs_alias": "Dev_Alias_2",
+  "allow_live_connection": true,
+  "protocol": "modbus",
+  "ofs_alias": "",
+  "opc_server_confirmed_running": false,
+  "allow_closed_loop": true,
+  "setup_required": false
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "verificacao": "manual segue MV35",
+    "passou": true
+  },
+  {
+    "verificacao": "manual-auto erro zero sem salto",
+    "passou": true
+  },
+  {
+    "verificacao": "MV limitada superiormente",
+    "passou": true
+  },
+  {
+    "verificacao": "MV limitada inferiormente",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV50 word0",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV90 word3",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV89 word3",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV88 word2",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV79 word2",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV78 word0",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV10 word12",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV11 word12",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV12 word4",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV21 word4",
+    "passou": true
+  },
+  {
+    "verificacao": "alarme PV22 word0",
+    "passou": true
+  },
+  {
+    "verificacao": "PV converge para SP60",
+    "passou": true
+  },
+  {
+    "verificacao": "MV converge para40",
+    "passou": true
+  },
+  {
+    "verificacao": "sem alarmes no equilibrio",
+    "passou": true
+  }
+]

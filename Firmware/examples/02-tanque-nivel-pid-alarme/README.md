@@ -11,9 +11,9 @@ copiar corpo e declarações nos campos correspondentes, declarar uma instância
 `CtrlTanque01` e inserir a seção chamadora separadamente. Não importar o arquivo
 inteiro como seção ST ou `.XDB`.
 
-`tanque_ddt.xdd` é um **rascunho a validar em bancada**. Confirmar schema contra
-exportação da versão instalada, importar em cópia offline, compilar e reexportar
-antes de homologar. A verificação XML não valida o schema CE. O DDT proposto
+`tanque_ddt.xdd` foi importado, compilado e reexportado pelo CE 16.2 em
+07/12/2026; o invólucro incorreto `dataBlock` do rascunho foi corrigido.
+A homologação em bancada física continua pendente. O DDT
 agrupa uma cópia de estado não localizada; o controle usa as tags canônicas
 individuais e não depende da importação desse DDT.
 
@@ -77,11 +77,53 @@ ausência de alarmes no equilíbrio. Outros cenários verificam saturações sup
 e inferior prolongadas e recuperação sem integral acumulada, manual/auto,
 derivada na medição, todas as bordas de histerese e word order REAL no slave.
 
-O teste não aguarda 180 s reais: executa Python com datastore PyModbus em memória.
-Não compila nem executa `tanque_dfb.st`. Não há modo CE real para este tanque;
-`--ce-sim` seleciona somente o backend da bomba. Permanecem pendentes no CE:
-importação DDT, compilação DFB/chamadora, varredura real, reinício, sensor
-inválido e comparação do PID carregado com o modelo dinâmico.
+O pytest acima executa Python com datastore PyModbus em memória, sem aguardar
+180 s reais nem executar ST. `--ce-sim` seleciona somente o backend da bomba.
+O ensaio CE do tanque é separado: `registrar_tanque_ce.py`, descrito abaixo.
+Reinício, sensor inválido, overrun e equipamento físico continuam pendentes.
+
+## Execução completa no CE em 07/12/2026
+
+O DFB `TANQUE_PID`, suas entradas/saídas/internas e a seção `TanqueControl`
+foram importados, compilados com **0 erros e 0 avisos**, transferidos e
+executados no simulador CE 16.2. A MAST é periódica de **100 ms**.
+O arquivo [DFB reexportado](evidencias/aplicacao-2026-12-07/tanque_pid_reexportado.xdb)
+é textual. Os binários STU/STA ficaram fora do Git.
+
+O ensaio real passou nas 18 verificações iniciais, incluindo as 11 bordas de
+alarme, manual/auto sem salto em erro zero, limites de MV e convergência.
+O replay para captura passou em 17 verificações, acrescentando recuperação
+da saturação superior para MV=35% e inferior para MV=50%, sem trocar de modo
+entre a saturação e a recuperação. Os resultados estão em
+[ensaio de 180 s](evidencias/aplicacao-2026-12-07/tanque_ce_verificacoes.json) e
+[cenários adicionais](evidencias/aplicacao-2026-12-07/tanque_ce_cenarios_verificacoes.json).
+
+Durante 180 segundos reais, o **PID executou no CE** e a **planta de nível
+executou em Python local**. Resultado: PV=59,99994%, SP=60%, MV=39,99996% e
+AlarmeWord=0. Não houve tanque físico nesse ensaio.
+
+![Resposta real do PID no CE](evidencias/aplicacao-2026-12-07/curva_pid_ce_real.png)
+![Alarme H e HH no CE](evidencias/aplicacao-2026-12-07/65_alarme_pv_90.png)
+
+Para reproduzir, usar uma exportação XEF do exemplo da bomba como base:
+
+```powershell
+python Firmware/examples/02-tanque-nivel-pid-alarme/gerar_importacao_ce.py --base-xef BASE.xef --saida PASTA_TEMP
+```
+
+O gerador usa o ST e as tags canônicas, acrescenta os pinos de interface
+`PositionPin`, o DDT, as variáveis e a seção chamadora no XEF de uma cópia.
+Abrir o XEF gerado, selecionar o simulador **antes do build**, compilar,
+salvar uma cópia STU, conectar somente a `127.0.0.1:502`, transferir com o
+simulador parado e colocar em RUN. Depois, sem outro escritor concorrente:
+
+```powershell
+python Firmware/examples/02-tanque-nivel-pid-alarme/registrar_tanque_ce.py --saida NOVA_PASTA_DE_EVIDENCIAS
+```
+
+O ensaio termina em manual com MV=0. As escritas de PV são entradas sintéticas
+de simulação; não usar o roteiro em CLP físico. Para prints, abrir a tabela
+animada antes do ensaio e fornecer `--captura-ps1 CAMINHO_DO_SCRIPT`.
 
 
 ## Evidências de Execução

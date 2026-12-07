@@ -7,12 +7,53 @@
 
 Declarar a faceplate da **Bomba 01** no **Elipse E3** (comando de partida/parada, retorno de marcha, qualidade ruim e rejeição pelo CLP) e os scripts associados, seguindo o Exemplo 01 do plano `milpatec-core\outputs\plano-repo-scada.md`.
 
+## Faceplate funcional aplicada em 07/12/2026
+
+Os scripts deixaram de ser placeholders. Na cópia local do Demo E3 6.9,
+foi criada a tela `Bomba01_Aplicacao`, no projeto `root_view.prj`, com
+1200×760 pixels. Os eventos `OnStartRunning` e `KeyDown` foram compilados
+e executados no Viewer. A faceplate cria objetos `DrawString` pelo método
+correto `Screen.AddObject("DrawString", True, nome)`.
+
+Esta versão é uma **demonstração local no E3**, operada por teclado. Os estados
+são mantidos nos objetos da tela; não há associação com as tags canônicas nem
+ponte de escrita ao CLP. A rejeição por permissivo e a qualidade OPC são
+sintéticas. O tempo de 3 s foi verificado separadamente no simulador CE;
+no Viewer a tecla F injeta diretamente a indicação de falha.
+
+| Tecla | Função verificada no Viewer |
+| --- | --- |
+| L | Partida, com bloqueio por permissivo, qualidade ruim ou falha travada |
+| P | Parada |
+| N | Alterna permissivo; a volta da permissão não religa |
+| M | Alterna retorno e confirma marcha |
+| F | Injeta falha de retorno travada |
+| R | Reset sem religamento; recusado com retorno ligado |
+| Q | Alterna qualidade sintética 192/0 e bloqueia partida |
+
+![Marcha no Viewer](evidencias/aplicacao-2026-12-07/03_retorno_marcha.png)
+![Bloqueio por qualidade](evidencias/aplicacao-2026-12-07/06_qualidade_ruim_bloqueio.png)
+![Reset sem religamento](evidencias/aplicacao-2026-12-07/09_reset_sem_religamento.png)
+
+Os 11 prints, incluindo o script compilado e o reset recusado, estão em
+`evidencias/aplicacao-2026-12-07/`. Para repetir em outra cópia do Demo:
+
+1. Fazer backup da cópia e criar a tela no projeto de visualização.
+2. No evento `OnStartRunning`, adicionar um Script e colar **somente o corpo**
+   de `gerar_objetos_e3.vbs`; o editor protege as linhas `Sub` e `End Sub`.
+3. No evento `KeyDown(KeyCode, Shift)`, colar o corpo de `XcBomba_scripts.vbs`.
+4. Compilar os dois eventos com F7, salvar e usar “Atualizar Domínio e Executar
+   Viewer com a Tela Atual”. Clicar na tela e usar as teclas acima.
+
+Os arquivos VBS permanecem em CP1252. Nenhum `Screen.AddObject` foi executado
+por um interpretador externo. O Demo original instalado foi preservado.
+
 ## Arquivos
 
 | Arquivo | Papel |
 | :--- | :--- |
-| `XcBomba_scripts.vbs` | Exportação de scripts do E3Studio: comando, retorno, qualidade ruim e rejeição pelo CLP. |
-| `gerar_objetos_e3.vbs` | Gerador de objetos faceplate via `Screen.AddObject` (dentro do E3Studio/E3Viewer). |
+| `XcBomba_scripts.vbs` | Evento KeyDown da demonstração: comando, retorno, qualidade sintética, rejeição local e reset. |
+| `gerar_objetos_e3.vbs` | Evento OnStartRunning: cria indicadores e legendas dentro do E3. |
 | `test_bomba_e3_artifacts.py` | Suíte `pytest`: valida encoding `CP1252` e ausência de chamadas inseguras. |
 
 ## Regras
@@ -37,7 +78,7 @@ python -m pytest Software/examples/01-elipse-e3-faceplate-bomba/test_bomba_e3_ar
   2. Importe `Software\sync\generated\tags_e3.csv` no Organizer e cole `gerar_objetos_e3.vbs` / `XcBomba_scripts.vbs` na tela/XControl.
   3. Execute o Domínio (`E3Run`) e pressione `PrintScreen` para registrar o `E3Viewer` em operação.
 
-## Evidências da GUI (07/12/2026)
+## Evidências anteriores da GUI (07/12/2026, antes da aplicação funcional)
 
 O Studio foi aberto com `RunAsInvoker` na cópia `%TEMP%\E3DemoRun\ElipseE3Demo.dom`; o domínio e o Dashboard padrão do Demo rodaram no Viewer. As capturas e os limites observados estão em [`evidencias/README.md`](evidencias/README.md). **Não** mostram a faceplate da bomba: as tags não foram importadas e os scripts permanecem sem a lógica operacional descrita no objetivo.
 

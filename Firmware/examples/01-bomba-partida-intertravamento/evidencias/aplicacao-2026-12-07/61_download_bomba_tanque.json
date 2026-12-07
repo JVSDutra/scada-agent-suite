@@ -1,0 +1,7 @@
+{
+  "transferred": "pc_to_plc",
+  "connected": true,
+  "connection_state": "connected_equal",
+  "plc_state": "stop",
+  "pc_equals_plc": true
+}

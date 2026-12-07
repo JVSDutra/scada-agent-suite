@@ -1,0 +1,22 @@
+Diagnostico E3 (somente leitura)
+  banco: SQLite efemero (in memoria) a partir de sample_e3_hist.sql
+  total de alarmes: 2
+   - {'Timestamp': '2026-12-06 08:40:00', 'Tag': 'Tanque01_NivelPV', 'Valor': 92.0, 'Qualidade': 'GOOD', 'Nivel': 'HH', 'Prioridade': 1}
+   - {'Timestamp': '2026-12-06 08:12:00', 'Tag': 'Bomba01.FalhaRetorno', 'Valor': 1.0, 'Qualidade': 'BAD', 'Nivel': 'H', 'Prioridade': 2}
+  historico da tag Bomba01.Ligada: 1 registros
+   - {'Timestamp': '2026-12-06 08:10:00', 'Valor': 0.0, 'Qualidade': 'GOOD'}
+Modo Modbus habilitado (read-only)
+{
+  "fonte": "Simulador CE 127.0.0.1:502",
+  "somente_leitura": true,
+  "bomba": {
+    "CmdLigar": false,
+    "CmdParar": true,
+    "PermissivoNivel": false,
+    "RetornoMarcha": false,
+    "Ligada": false,
+    "FalhaRetorno": false,
+    "CmdReset": false
+  },
+  "EstadoCodigo": 0
+}
