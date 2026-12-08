@@ -9,11 +9,12 @@
   modo digital e validação de aliases. MCP com alvo local, retries=0 e WORD sem
   sinal; sintaxe do template VBS do sync corrigida. Registro em
   `Docs/REVISAO_2026-12-08.md`.
-- **Verificado:** 145 testes offline; 15 tags regeneradas sem mudar endereços.
-  Neon medium e Opus medium concluíram revisão somente leitura; OpenCode medium
-  ainda em execução. Não houve GUI, build ou escrita no simulador nesta rodada.
-- **Pendente/próximo passo:** fechar revisão OpenCode e publicação autorizada;
-  depois reaplicar os scripts na cópia do Studio, renomear a tela histórica
+- **Verificado:** 151 testes offline; sync sem drift nas 15 tags, sem mudar
+  endereços. Neon, Opus e OpenCode medium concluíram revisão somente leitura.
+  Achados integrados, incluindo contrato obrigatório, leitura COM restrita e
+  limite de escrita por tag. Não houve GUI, build ou escrita no simulador.
+- **Pendente/próximo passo:** concluir publicação autorizada; depois
+  reaplicar os scripts na cópia do Studio, renomear a tela histórica
   `Dashboard01` para `Dashboard_SCADA`, alinhar Viewer e concluir M2 com leituras
   independentes. Perda de comunicação, histórico real e hardware não validados.
 - **Memória:** Notion sem acesso ao Guia Operacional (`object_not_found`),

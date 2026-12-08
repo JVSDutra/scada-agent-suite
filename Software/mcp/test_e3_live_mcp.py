@@ -144,7 +144,81 @@ def test_modbus_cliente_sem_retry(monkeypatch):
     monkeypatch.setattr(pymodbus.client, "ModbusTcpClient", factory)
     bridge = m.ModbusBridge("127.0.0.1")
     bridge.read(m.TagSpec("X", "BOOL", modbus_area="coil"))
-    assert calls == [("127.0.0.1", {"port": 502, "retries": 0})]
+    assert calls == [("127.0.0.1", {"port": 502, "timeout": 2, "retries": 0})]
+
+
+def test_contrato_ausente_bloqueia_bancada_antes_de_com(tmp_path):
+    def unexpected_com():
+        pytest.fail("COM nao pode ser criado sem contrato canonico")
+    with pytest.raises(FileNotFoundError):
+        m.E3Live(make_config(tmp_path, profile="bancada", enable_write=True,
+                            approval_token=TOKEN, allowlist=ALLOW,
+                            canonical_path=str(tmp_path / "ausente.yaml")),
+                 com_access_factory=unexpected_com)
+
+
+def test_contrato_vazio_bloqueia_inicializacao(tmp_path):
+    canonical = tmp_path / "vazio.yaml"
+    canonical.write_text("tags: []", encoding="utf-8")
+    with pytest.raises(ValueError, match="sem tags"):
+        m.E3Live(make_config(tmp_path, canonical_path=str(canonical)))
+
+
+def test_com_rejeita_tag_fora_do_contrato(tmp_path):
+    fake = FakeCom()
+    s = m.E3Live(make_config(tmp_path), com_access_factory=lambda: fake)
+    try:
+        assert s.read_tag("Fantasma.Tag")["error"]["code"] == "TAG_UNKNOWN"
+        assert fake.idents == []
+    finally:
+        s.close()
+
+
+def test_write_limite_por_tag_e_retomada_sem_sleep(tmp_path):
+    now = [100.0]
+    fake = FakeModbus()
+    s = m.E3Live(make_config(tmp_path, modbus_host="127.0.0.1", enable_write=True,
+                            approval_token=TOKEN, allowlist=ALLOW),
+                 modbus_client=fake, clock=lambda: now[0])
+    try:
+        assert s.write_tag("Tanque01.NivelSP", 50.0, TOKEN)["ok"]
+        assert s.write_tag("Tanque01.NivelSP", 55.0, TOKEN)["error"]["code"] == "WRITE_RATE_LIMITED"
+        assert len(fake.reg_writes) == 1
+        assert s.write_tag("Bomba01.CmdLigar", True, TOKEN)["ok"]
+        now[0] += 0.201
+        assert s.write_tag("Tanque01.NivelSP", 55.0, TOKEN)["ok"]
+        assert len(fake.reg_writes) == 2
+    finally:
+        s.close()
+
+
+def test_write_erro_tambem_consume_intervalo(tmp_path):
+    fake = FakeModbus(error=True)
+    s = m.E3Live(make_config(tmp_path, modbus_host="127.0.0.1", enable_write=True,
+                            approval_token=TOKEN, allowlist=ALLOW),
+                 modbus_client=fake, clock=lambda: 100.0)
+    try:
+        assert s.write_tag("Bomba01.CmdLigar", True, TOKEN)["error"]["code"] == "MODBUS_ERROR"
+        assert s.write_tag("Bomba01.CmdLigar", True, TOKEN)["error"]["code"] == "WRITE_RATE_LIMITED"
+        assert len(fake.coil_writes) == 1
+    finally:
+        s.close()
+
+
+def test_write_concorrente_respeita_limite(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    fake = FakeModbus()
+    s = m.E3Live(make_config(tmp_path, modbus_host="127.0.0.1", enable_write=True,
+                            approval_token=TOKEN, allowlist=ALLOW),
+                 modbus_client=fake, clock=lambda: 100.0)
+    try:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: s.write_tag("Bomba01.CmdLigar", True, TOKEN), range(8)))
+        assert sum(r["ok"] for r in results) == 1
+        assert len(fake.coil_writes) == 1
+        assert all(r["ok"] or r["error"]["code"] == "WRITE_RATE_LIMITED" for r in results)
+    finally:
+        s.close()
 
 
 # --------------------------------------------------------------- perfil offline

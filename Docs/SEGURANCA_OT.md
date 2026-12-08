@@ -14,3 +14,10 @@
 | **6. Escrita em Tags E3** | Mesmo uma tag interna do E3 pode disparar scripts/equipamentos. Toda escrita permitida em bancada deve passar por **allowlist, checagem de tipo, faixa (min/max) e limite de frequência**, sem retry automático após timeout. |
 | **7. Dados & Prompt Injection** | Sanitizar nomes de tags, descrições, comentários `.XEF`/`.vbs` e mensagens de alarme antes de injetar no contexto do LLM. Tratar como dado não confiável. |
 | **8. Supply Chain & Backup** | Pinar versões e commits de MCPs/skills de terceiros (`control-expert-mcp` v0.9.1). Manter backup consistente (`.STA`, `.dom`/`.prj`/`.lib`, SQL) **fora do Git** com teste periódico de restauração. |
+
+No MCP E3, contrato canônico ausente ou vazio impede a inicialização. Leituras
+COM também exigem tag no contrato. Escritas têm intervalo mínimo de **200 ms
+por tag**, medido com relógio monotônico e reservado antes do envio, inclusive
+em falha/timeout. Excesso retorna `WRITE_RATE_LIMITED`, sem enfileirar retry.
+O cliente Modbus usa timeout de 2 s e `retries=0`. Essas guardas pertencem ao
+MCP Python; não são impostas aos scripts ou ao driver do E3.

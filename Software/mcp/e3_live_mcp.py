@@ -37,6 +37,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unicodedata
 import uuid
 from dataclasses import dataclass
@@ -58,6 +59,7 @@ CONTRACT_TOOLS = (
 )
 PROFILES = ("offline", "simulador", "bancada")
 MAX_QUERY_LIMIT = 1000
+MIN_WRITE_INTERVAL_SECONDS = 0.2
 
 _TAG_PATH_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]{0,127}$")
 _INJECTION_RE = re.compile(
@@ -94,19 +96,6 @@ _RANGE_OVERRIDES: dict[str, tuple[float | None, float | None]] = {
     "Tanque01.Kp": (0.0, 1.0e6),
     "Tanque01.Ki": (0.0, 1.0e6),
 }
-
-_DEFAULT_DEMO_TAGS = [
-    {"path_e3": "Bomba01.CmdLigar", "iec_type": "BOOL", "direction": "RW",
-     "modbus_area": "coil", "modbus_offset": 0, "words": 1, "unit": "", "scale": 1.0},
-    {"path_e3": "Bomba01.FalhaRetorno", "iec_type": "BOOL", "direction": "R",
-     "modbus_area": "coil", "modbus_offset": 5, "words": 1, "unit": "", "scale": 1.0},
-    {"path_e3": "Tanque01.NivelPV", "iec_type": "REAL", "direction": "R",
-     "modbus_area": "holding", "modbus_offset": 100, "words": 2, "unit": "%", "scale": 1.0},
-    {"path_e3": "Tanque01.NivelSP", "iec_type": "REAL", "direction": "RW",
-     "modbus_area": "holding", "modbus_offset": 102, "words": 2, "unit": "%", "scale": 1.0},
-    {"path_e3": "Tanque01.ValvulaMV", "iec_type": "REAL", "direction": "RW",
-     "modbus_area": "holding", "modbus_offset": 104, "words": 2, "unit": "%", "scale": 1.0},
-]
 
 
 def utcnow_iso() -> str:
@@ -185,11 +174,10 @@ def _spec_from_dict(t: dict) -> TagSpec:
 
 def load_tag_specs(canonical_path: str | Path) -> dict[str, TagSpec]:
     p = Path(canonical_path)
-    if p.is_file():
-        data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-        tags = data.get("tags", [])
-    else:
-        tags = _DEFAULT_DEMO_TAGS
+    data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    tags = data.get("tags", [])
+    if not tags:
+        raise ValueError("contrato canonico sem tags; inicializacao bloqueada")
     return {str(t["path_e3"]): _spec_from_dict(t) for t in tags}
 
 
@@ -359,7 +347,7 @@ class ModbusBridge:
     def _ensure(self) -> Any:
         if self._client is None:
             from pymodbus.client import ModbusTcpClient
-            self._client = ModbusTcpClient(self.host, port=self.port, retries=0)
+            self._client = ModbusTcpClient(self.host, port=self.port, timeout=2, retries=0)
             self._client.connect()
         return self._client
 
@@ -449,7 +437,8 @@ class E3Live:
                  com_access_factory: Callable[[], Any] | None = None,
                  modbus_client: Any = None,
                  process_lister: Callable[[], bool] | None = None,
-                 launcher: Callable[[list[str]], None] | None = None) -> None:
+                 launcher: Callable[[list[str]], None] | None = None,
+                 clock: Callable[[], float] | None = None) -> None:
         self.config = config or ServerConfig.from_env()
         self.session_id = uuid.uuid4().hex
         self.specs = load_tag_specs(self.config.canonical_path)
@@ -461,6 +450,9 @@ class E3Live:
         self._process_lister = process_lister or _default_process_lister
         self._launcher = launcher or _default_launcher
         self._approvals: dict[str, dict] = {}
+        self._clock = clock or time.monotonic
+        self._write_lock = threading.Lock()
+        self._last_write_attempt: dict[str, float] = {}
         if self.config.approval_token:
             self._approvals[self.config.approval_token] = {
                 "session_id": self.session_id,
@@ -664,10 +656,10 @@ class E3Live:
         if self.config.profile == "offline":
             return _err("PROFILE_OFFLINE", "perfil offline nao permite leitura ao vivo")
         spec = self.specs.get(tag_path)
+        if spec is None:
+            return _err("TAG_UNKNOWN", f"tag fora do canonical: {tag_path}")
         try:
             if self._modbus is not None:
-                if spec is None:
-                    return _err("TAG_UNKNOWN", f"tag fora do canonical: {tag_path}")
                 value = self._modbus.read(spec)
                 source = "modbus"
             elif self.mode == "com":
@@ -678,8 +670,6 @@ class E3Live:
                 return _ok(tag_path=tag_path, value=value, quality=quality,
                            timestamp=ts, source="com")
             else:
-                if spec is None:
-                    return _err("TAG_UNKNOWN", f"tag fora do canonical: {tag_path}")
                 value = self._store[tag_path]
                 source = "simulado"
         except ConnectionError as exc:
@@ -726,6 +716,14 @@ class E3Live:
             return _err("WRITE_TYPE_INVALID", str(exc))
         except ValueError as exc:
             return _err("WRITE_RANGE_INVALID", str(exc))
+        # Reservar antes do dispatch: inclusive erro/timeout consome o intervalo.
+        # O lock impede que chamadas concorrentes passem pela mesma janela.
+        with self._write_lock:
+            now = self._clock()
+            last = self._last_write_attempt.get(tag_path)
+            if last is not None and now - last < MIN_WRITE_INTERVAL_SECONDS:
+                return _err("WRITE_RATE_LIMITED", "intervalo minimo por tag: 200 ms; sem retry automatico")
+            self._last_write_attempt[tag_path] = now
         previous = self._store.get(tag_path)
         try:
             if self._modbus is not None:

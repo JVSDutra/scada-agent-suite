@@ -22,3 +22,22 @@ A organização de apresentação segue a referência solicitada:
 [Bootcamp Open Hardware](https://github.com/JVSDutra/Bootcamp_Open_Hardware),
 com miniaturas, títulos, conteúdo de cada exemplo, instruções e limites claros.
 O detalhamento técnico permanece em [Aplicação de 07/12/2026](APLICACAO_2026-12-07.md).
+
+## Revisão de 08/12/2026
+
+Com aprovação de João, três revisores trabalharam somente em leitura:
+
+- Antigravity, `gemini-4-neon`, `thought_level=medium`, executado como
+  `gemini-4-neon-medium`: identificou comandos presos após falha, colisão de
+  nome no Demo, indicador de modo booleano e sintaxe VBA no template VBS.
+- Claude, `claude-opus-5-5`, `effort=medium`, modelo executado confirmado:
+  verificou lógica CE, mapa de tags e diferenças entre ensaio e hardware.
+  A dúvida sobre `/1` foi esclarecida na documentação oficial Elipse.
+- OpenCode, `opencode/flint-40b-free`, `variant=medium`: identificou fallback
+  indevido para tags demo, leitura COM fora do contrato e limite de frequência
+  ausente. O T3 registrou modelo/opções, mas não preencheu `executedModel`.
+
+Codex `gpt-6.1-sol`, medium, integrou as correções e verificou **151 testes** e
+sync sem drift. As revisões acompanharam a integração em andamento e não
+constituem uma nova aprovação do commit final nem um ensaio no Viewer.
+Ver [achados, decisões e limites](REVISAO_2026-12-08.md).
