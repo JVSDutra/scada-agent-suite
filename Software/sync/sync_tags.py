@@ -205,15 +205,16 @@ def generate_vbs(tags: list[dict], project: str, sha: str) -> bytes:
         "' NAO EDITAR MANUALMENTE - regenerar via sync_tags.py",
         "Option Explicit",
         "",
-        "' Importacao de tags para E3Studio.",
+        "' Template de metadados; nao e importador autonomo de IOTags.",
         "' Requer a sub CreateTag(path, iecType, unit, scale, direction, description)",
-        "' definida no script do projeto E3 (API E3Studio).",
+        "' definida no script do projeto E3; nao fornecida por este template.",
+        "' Configurar ParamDevice/ParamItem separadamente conforme o driver.",
         "Sub ImportCanonicalTags()",
     ]
     if n == 0:
         lines += ["  ' canonical sem tags", "End Sub", ""]
     else:
-        lines.append(f"  Dim tags(0 To {n - 1}, 0 To 5)")
+        lines.append(f"  Dim tags({n - 1}, 5)")
         for i, t in enumerate(ordered):
             cells = [
                 _vbs_str(t["path_e3"]),

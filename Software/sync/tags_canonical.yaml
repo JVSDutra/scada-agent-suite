@@ -6,6 +6,8 @@ modbus_convention:
   real_word_order: "low_word_first"
 
 tags:
+  # Mapa exclusivo de simulacao. R/RW e contrato da aplicacao, nao ACL Modbus.
+  # %M2..%M5 representam I/O sintetico; nao usar como mapa de I/O fisico.
   # --- Exemplo 01: Bomba (Partida, Intertravamento e Falha) ---
   - name_ce: "Bomba01_CmdLigar"
     path_e3: "Bomba01.CmdLigar"

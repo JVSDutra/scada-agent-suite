@@ -40,6 +40,20 @@ description: "Opera o Elipse E3 (E3Studio, E3Server, E3Viewer) no Windows — sc
 5. Diagnosticar via `e3_read_tag` e `e3_query_history` (somente leitura).
 6. Escrita no E3 via `e3_write_tag` (com `E3_MCP_ENABLE_WRITE`, allowlist, tipo/faixa e `approval_token`).
 
+## Lições verificadas em 07/12/2026 e revisadas em 08/12/2026
+
+- Ler `Docs/LICOES_CE_E3.md` antes de retomar aplicação ao vivo.
+- No Demo, usar `Dashboard_SCADA`: `Dashboard01` já pertence a um DataServer.
+  Alinhar o nome da tela com a tela inicial do Viewer e verificar o domínio.
+- Colar somente o corpo dos scripts CP1252 no evento criado pelo Studio.
+  Compilar com F7 não comprova execução do Viewer ou das propriedades gráficas.
+- Redescobrir janela/desktop/foco. Grid BCGP pode ignorar teclado sintético;
+  conferir cada edição e usar o Organizer quando necessário. GUI sequencial.
+- Validar aliases existentes antes de reutilizá-los. A configuração do Driver1
+  deve apontar para `127.0.0.1:502`; a trava do MCP Python não protege o driver.
+- Conferir comandos por cliente Modbus independente. Soltar comandos mantidos
+  deve continuar possível após falha; reset nunca inicia a bomba.
+
 ## Exemplos canônicos
 
 - `Software/examples/01-elipse-e3-faceplate-bomba/` — faceplate da Bomba 01: `XcBomba_scripts.vbs`, `gerar_objetos_e3.vbs` e `test_bomba_e3_artifacts.py`.

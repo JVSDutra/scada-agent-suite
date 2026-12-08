@@ -2,6 +2,23 @@
 
 ## Última passagem
 
+- **Agente/data:** Codex, gpt-6.1-sol medium, 08/12/2026.
+- **Feito:** projeto exclusivo registrado no T3 na pasta deste repositório;
+  lições das threads CE/E3 consolidadas em `Docs/LICOES_CE_E3.md` e nas skills.
+  Dashboard M1 integrado com nome sem colisão, liberação de comandos após falha,
+  modo digital e validação de aliases. MCP com alvo local, retries=0 e WORD sem
+  sinal; sintaxe do template VBS do sync corrigida. Registro em
+  `Docs/REVISAO_2026-12-08.md`.
+- **Verificado:** 145 testes offline; 15 tags regeneradas sem mudar endereços.
+  Neon medium e Opus medium concluíram revisão somente leitura; OpenCode medium
+  ainda em execução. Não houve GUI, build ou escrita no simulador nesta rodada.
+- **Pendente/próximo passo:** fechar revisão OpenCode e publicação autorizada;
+  depois reaplicar os scripts na cópia do Studio, renomear a tela histórica
+  `Dashboard01` para `Dashboard_SCADA`, alinhar Viewer e concluir M2 com leituras
+  independentes. Perda de comunicação, histórico real e hardware não validados.
+- **Memória:** Notion sem acesso ao Guia Operacional (`object_not_found`),
+  skills vazias, busca sem resultado e destino `memory` vazio; nada salvo lá.
+
 - **Agente/data:** Codex, gpt-6.1-sol medium, 07/12/2026.
 - **Feito:** integração da bomba E3↔CE no simulador com driver Modbus 4.0.18; tela Bomba01_Integrada, comandos síncronos e indicadores reais. Revisões somente leitura Qwen4-max e Gemini 4 Neon medium recebidas; organização dos READMEs e créditos consolidados conforme OpenHardware.
 - **Verificado:** 106 testes offline, sync sem drift, 41 mudanças lidas por observador independente; partida/marcha/parada/falha/reset e permissivo via E3. Vídeo integrado de 2 min decodificado sem erro.

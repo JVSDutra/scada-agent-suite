@@ -127,6 +127,26 @@ def test_perfil_invalido():
         m.ServerConfig(profile="producao")
 
 
+@pytest.mark.parametrize("host,port", [("192.0.2.1", 502), ("127.0.0.1", 1502), ("localhost", 502)])
+def test_simulador_rejeita_alvo_fora_do_contrato(host, port):
+    with pytest.raises(ValueError, match="127.0.0.1:502"):
+        m.ServerConfig(profile="simulador", modbus_host=host, modbus_port=port)
+
+
+def test_modbus_cliente_sem_retry(monkeypatch):
+    import pymodbus.client
+    calls = []
+    fake = FakeModbus()
+    fake.connect = lambda: True
+    def factory(host, **kwargs):
+        calls.append((host, kwargs))
+        return fake
+    monkeypatch.setattr(pymodbus.client, "ModbusTcpClient", factory)
+    bridge = m.ModbusBridge("127.0.0.1")
+    bridge.read(m.TagSpec("X", "BOOL", modbus_area="coil"))
+    assert calls == [("127.0.0.1", {"port": 502, "retries": 0})]
+
+
 # --------------------------------------------------------------- perfil offline
 def test_offline_bloqueia_operacoes_vivas(tmp_path):
     s = m.E3Live(make_config(tmp_path, profile="offline", enable_write=True,
@@ -459,7 +479,8 @@ def test_modbus_erro(tmp_path):
 
 
 def test_modbus_encode_decode_roundtrip():
-    for iec, val in (("REAL", 3.14), ("DINT", -123456), ("INT", -7)):
+    for iec, val in (("REAL", 3.14), ("DINT", -123456), ("INT", -7),
+                     ("WORD", 32768), ("WORD", 65535)):
         regs = m.encode_registers(val, iec)
         back = m.decode_registers(regs, iec)
         assert abs(back - val) < 1e-4 if iec == "REAL" else back == val

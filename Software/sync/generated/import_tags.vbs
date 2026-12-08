@@ -1,13 +1,14 @@
-' sync_tags.py gerado - canonicalSha256: 5e4e0c303476ab481049e5646c1cc65fc878c8142f9e0f3fa76660dc3303a257
+' sync_tags.py gerado - canonicalSha256: 1157d29c2a7c215023fc60bfa4d19f6c49e4d95b8a23761b860a51bc3e5d2591
 ' Projeto: scada-agent-suite
 ' NAO EDITAR MANUALMENTE - regenerar via sync_tags.py
 Option Explicit
 
-' Importacao de tags para E3Studio.
+' Template de metadados; nao e importador autonomo de IOTags.
 ' Requer a sub CreateTag(path, iecType, unit, scale, direction, description)
-' definida no script do projeto E3 (API E3Studio).
+' definida no script do projeto E3; nao fornecida por este template.
+' Configurar ParamDevice/ParamItem separadamente conforme o driver.
 Sub ImportCanonicalTags()
-  Dim tags(0 To 14, 0 To 5)
+  Dim tags(14, 5)
   tags(0,0) = "Bomba01.CmdLigar" : tags(0,1) = "BOOL" : tags(0,2) = "" : tags(0,3) = 1.0 : tags(0,4) = "RW" : tags(0,5) = "Comando de partida da Bomba 01 (pulso/estado)"
   tags(1,0) = "Bomba01.CmdParar" : tags(1,1) = "BOOL" : tags(1,2) = "" : tags(1,3) = 1.0 : tags(1,4) = "RW" : tags(1,5) = "Comando de parada prioritaria da Bomba 01"
   tags(2,0) = "Bomba01.CmdReset" : tags(2,1) = "BOOL" : tags(2,2) = "" : tags(2,3) = 1.0 : tags(2,4) = "RW" : tags(2,5) = "Reset explicito de falha (sem religamento automatico)"

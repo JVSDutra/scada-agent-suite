@@ -1,8 +1,21 @@
 # SCADA Agent Suite — Control Expert e Elipse E3
 
-Quatro exemplos de automação industrial com código, testes e resultados para
-conferir. Inclui ferramentas MCP, skills e sincronização de tags para agentes
-no Windows. Os ensaios usam simulação, sem equipamentos físicos.
+O SCADA Agent Suite reúne ferramentas MCP, papéis e skills para agentes de IA
+trabalharem com lógica de CLP no **Schneider Control Expert** e interfaces
+supervisórias no **Elipse E3**, no Windows. Um contrato de tags em YAML mantém
+os arquivos de intercâmbio CLP↔SCADA sincronizados. Os exemplos incluem código,
+testes e evidências de simulação, sem equipamentos físicos.
+
+```mermaid
+flowchart LR
+    A[Agente + skills] --> CE[MCP Control Expert]
+    A --> E3[MCP E3: diagnóstico e tags]
+    Y[Contrato YAML] --> S[Sync: XSY / CSV / VBS]
+    S --> CE
+    S --> V[E3 Studio / Viewer]
+    CE --> PLC[Simulador CE]
+    V <-->|Modbus TCP local| PLC
+```
 
 ## Exemplos e resultados
 
@@ -15,6 +28,10 @@ Registros de **07/12/2026**, com Control Expert 16.2 e Elipse E3 6.9. Abra o
 | <img src="Firmware/examples/02-tanque-nivel-pid-alarme/evidencias/aplicacao-2026-12-07/curva_pid_ce_real.png" alt="Nível convergindo para o setpoint de 60%" width="180"> | [**CE-02 — Tanque: nível, PID e alarmes**](Firmware/examples/02-tanque-nivel-pid-alarme/README.md) | DFB no simulador CE e planta Python: convergência em 180 s, saturação, manual/auto e histerese. |
 | <img src="Software/examples/01-elipse-e3-faceplate-bomba/evidencias/integracao-2026-12-07/10_marcha_antes_perda_permissivo.png" alt="E3 lendo marcha do CLP simulado com qualidade 192" width="180"> | [**E3-01 — Faceplate da bomba: comandos e estados**](Software/examples/01-elipse-e3-faceplate-bomba/README.md) | E3↔simulador via Modbus TCP: partida, parada, permissivo, falha e reset, com leituras independentes. Inclui demonstração local sem CLP. |
 | <img src="Software/examples/02-elipse-e3-diagnostico-readonly/evidencias/aplicacao-2026-12-07/diagnostico_readonly.png" alt="Histórico de exemplo e leitura Modbus ao vivo" width="180"> | [**E3-02 — Diagnóstico: alarmes, histórico e leitura Modbus**](Software/examples/02-elipse-e3-diagnostico-readonly/README.md) | Histórico SQLite demonstrativo e leitura Modbus do simulador. Banco existente aberto somente para leitura. |
+
+**E3-03 em desenvolvimento:** [Dashboard da bomba e tanque PID](Software/examples/03-elipse-e3-dashboard-supervisorio/README.md).
+Os scripts e testes offline estão disponíveis; a execução completa no Viewer,
+prints e vídeo do dashboard continuam pendentes.
 
 Os testes offline usam modelos Python e não compilam ST. Os ensaios CE executam
 código no simulador. A integração registrada é a da bomba; o PID tem ensaio
@@ -49,6 +66,7 @@ Demo. Nenhum resultado homologa hardware ou produção.
 
 | Guia | Onde encontrar |
 | --- | --- |
+| [Lições CE/E3](Docs/LICOES_CE_E3.md) | Fluxo de operação, erros conhecidos e verificações |
 | [Hardware](Hardware/README.md) | Topologia e mapa Modbus `%M` / `%MW` |
 | [Firmware](Firmware/README.md) | ST, DDT/DFB e ensaios no Control Expert |
 | [Software](Software/README.md) | E3, MCP, agentes, skills e sync das 15 tags canônicas |
@@ -67,8 +85,8 @@ restringem as escritas a `127.0.0.1:502`. A configuração do driver E3 precisa
 apontar para esse mesmo alvo. Leia os [perfis e controles OT](Docs/SEGURANCA_OT.md)
 antes de operar os softwares.
 
-A suíte offline passou **106 testes** na verificação final (105 na aplicação
-inicial e na revisão técnica, mais um caso de fechamento SQLite em falha).
+A execução de 07/12/2026 registrou **106 testes**. A revisão atual, incluindo
+o dashboard, está descrita em [Revisão de 08/12/2026](Docs/REVISAO_2026-12-08.md).
 O [escopo e roadmap](Docs/O_QUE_FAZ_NAO_FAZ_ROADMAP.md) detalha o que permanece
 pendente. Configuração de um cliente não comprova todos os fluxos de um modelo.
 

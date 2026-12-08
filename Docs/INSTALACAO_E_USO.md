@@ -70,6 +70,12 @@ powershell -ExecutionPolicy Bypass -File .\Software\install.ps1 -Uninstall
 2. Rode `python Software\sync\sync_tags.py` para gerar `Software/sync/generated/tags.xsy` (Control Expert), `tags_e3.csv` e `import_tags.vbs` (Elipse E3).
 3. Verifique com `python Software\sync\sync_tags.py --check`.
 
+`import_tags.vbs` é um template de metadados: requer uma implementação local
+de `CreateTag` e configuração de `ParamDevice`/`ParamItem`. Não é um importador
+autônomo do driver. Para o fluxo validado de criação de IOTags, siga o exemplo
+de integração E3↔CE. Antes de operar os aplicativos, leia as
+[lições de operação](LICOES_CE_E3.md).
+
 ### Cenário B — Operar o Control Expert ao Vivo (Engenharia + Simulador)
 1. Abra uma cópia de trabalho do projeto no Control Expert (ou peça ao agente para criar backup datado antes).
 2. Peça ao agente (skill `milpatec-control-expert`): *"Carregue `Firmware/examples/01-bomba-partida-intertravamento/bomba_control.st` no projeto de teste, faça o build e valide no Simulador PLC"*.

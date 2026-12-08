@@ -208,6 +208,8 @@ def test_vbs_cp1252(canonical):
     assert sha in text
     assert "Option Explicit" in text
     assert "Sub ImportCanonicalTags()" in text
+    assert f"Dim tags({len(data['tags']) - 1}, 5)" in text
+    assert "Dim tags(0 To" not in text
     assert text.count("tags(") >= len(data["tags"]) * 6
 
 

@@ -3,6 +3,8 @@
 Comece pelo [catálogo dos quatro exemplos](../README.md). Para aplicar nos
 softwares, siga a instalação; para auditar, abra os registros e as evidências.
 
+- **[Lições CE/E3](LICOES_CE_E3.md):** operação reproduzível e erros conhecidos.
+- **[Revisão de 08/12/2026](REVISAO_2026-12-08.md):** achados, correções e limites.
 - **[Resultados de 07/12/2026](APLICACAO_2026-12-07.md):** testes CE/E3, curvas, prints e limites.
 - **[Integração E3↔simulador](../Software/examples/01-elipse-e3-faceplate-bomba/INTEGRACAO_CE.md):** driver, tela e comandos, sem CLP físico.
 - **[Manifesto SHA-256](aplicacao-2026-12-07-manifesto.json):** integridade dos arquivos registrados.

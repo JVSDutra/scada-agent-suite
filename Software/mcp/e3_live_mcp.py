@@ -220,6 +220,9 @@ class ServerConfig:
         self.profile = str(self.profile).lower()
         if self.profile not in PROFILES:
             raise ValueError(f"perfil invalido: {self.profile!r} (use {PROFILES})")
+        if self.profile == "simulador" and self.modbus_host:
+            if self.modbus_host != "127.0.0.1" or self.modbus_port != 502:
+                raise ValueError("perfil simulador exige Modbus em 127.0.0.1:502")
         if not self.sqlite_path:
             self.sqlite_path = str(Path(tempfile.gettempdir()) / "e3_live_mcp_history.sqlite")
         if not self.canonical_path:
@@ -329,6 +332,8 @@ def decode_registers(regs: list[int], iec_type: str) -> Any:
     if iec_type == "DINT":
         return struct.unpack("<i", struct.pack("<HH", regs[0], regs[1]))[0]
     v = int(regs[0])
+    if iec_type == "WORD":
+        return v
     return v - 0x10000 if v >= 0x8000 else v
 
 
@@ -354,7 +359,7 @@ class ModbusBridge:
     def _ensure(self) -> Any:
         if self._client is None:
             from pymodbus.client import ModbusTcpClient
-            self._client = ModbusTcpClient(self.host, port=self.port)
+            self._client = ModbusTcpClient(self.host, port=self.port, retries=0)
             self._client.connect()
         return self._client
 

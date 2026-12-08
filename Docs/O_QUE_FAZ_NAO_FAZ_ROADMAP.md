@@ -8,6 +8,8 @@
 - **Sincronismo CLP ↔ SCADA (`Software/sync/sync_tags.py`):** usa `tags_canonical.yaml` como fonte única de verdade, detecta colisões `%M`/`%MW` considerando largura de tipos (`REAL`/`DINT` = 2 words), valida offsets Modbus (`%MW0 ↔ 40001`), gera `.xsy`, `.csv` e `.vbs` com hash SHA-256 e detecta drift via `--check`.
 - **Compatibilidade multi-cliente:** funciona em **Codex, Antigravity, Claude Code e Qwen Code** via `Software/install.ps1` (merge idempotente com backup).
 - **4 exemplos com resultados e limites documentados:** 2 para Control Expert + 2 para Elipse E3, com suíte `pytest` executável sem hardware físico.
+- **Dashboard E3-03 em desenvolvimento:** scripts e testes offline disponíveis;
+  aplicação completa no Viewer pendente. Ver [revisão de 08/12/2026](REVISAO_2026-12-08.md).
 
 ## 2. O que NÃO FAZ (Limites Técnicos e de Segurança)
 - **Não faz download automático para CLP físico em produção.**
@@ -27,3 +29,8 @@
 ## Validação registrada
 
 Os resultados atuais estão no [catálogo de exemplos](../README.md) e no [relatório datado](APLICACAO_2026-12-07.md). A integração E3↔simulador da bomba foi exercitada por Modbus; histórico real, perda de comunicação e integração do tanque no E3 permanecem pendentes.
+
+Antes de qualquer bancada física: definir mapa de I/O e proteção das variáveis
+internas (R/RW não é ACL Modbus), supervisão de retorno presente com bomba
+desligada, tratamento de sensor/dados não finitos, reinício e overrun. O PID
+atual exige dados válidos a montante e MAST de 100 ms; não há homologação física.
