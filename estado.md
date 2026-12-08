@@ -13,8 +13,10 @@
   endereços. Neon, Opus e OpenCode medium concluíram revisão somente leitura.
   Achados integrados, incluindo contrato obrigatório, leitura COM restrita e
   limite de escrita por tag. Não houve GUI, build ou escrita no simulador.
-- **Pendente/próximo passo:** concluir publicação autorizada; depois
-  reaplicar os scripts na cópia do Studio, renomear a tela histórica
+- **Publicação:** alterações `42ed410` e `f1c5fdd` enviadas a `origin/main`;
+  hash remoto `f1c5fddbc130b59e06e72d52c0e522b32d4d0176` conferido. O handoff
+  local `RETOMADA_M2_2026-12-07.md` anterior foi preservado sem alteração/commit.
+- **Pendente/próximo passo:** reaplicar os scripts na cópia do Studio, renomear a tela histórica
   `Dashboard01` para `Dashboard_SCADA`, alinhar Viewer e concluir M2 com leituras
   independentes. Perda de comunicação, histórico real e hardware não validados.
 - **Memória:** Notion sem acesso ao Guia Operacional (`object_not_found`),
